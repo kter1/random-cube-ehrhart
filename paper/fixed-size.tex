@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=23mm,footskip=12mm,headheight=15pt,headsep=10pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,color}
+\definecolor{ink}{rgb}{0.075,0.19,0.29}
+\definecolor{link}{rgb}{0.025,0.36,0.40}
+\definecolor{muted}{rgb}{0.30,0.38,0.44}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Gaussian windows at fixed size and the growth of random cube hulls},
+pdfauthor={kter1},pdfsubject={Companion preprint v0.2.0 for mathematical review}]{hyperref}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<5>cmr5<6>cmr6<7>cmr7<8>cmr8<9->cmr10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5>cmmi5<6>cmmi6<7>cmmi7<8>cmmi8<9->cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5>cmsy5<6>cmsy6<7>cmsy7<8>cmsy8<9->cmsy10}{}
+\setlength{\parindent}{0pt}
+\linespread{1.105}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@review{\def\@oddhead{\small\color{ink}Ehrhart numerators of random cube hulls\hfil\color{link}Fixed sample size}
+\def\@oddfoot{\small\color{muted}kter1\quad\textbar\quad Review draft v0.2.0\quad\textbar\quad 26 December 2026\hfil{\color{ink}\bfseries\thepage}}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\def\ps@opening{\ps@review\def\@oddhead{}}
+\makeatother
+\newcommand{\head}[2]{\clearpage\pdfbookmark[0]{#1. #2}{page#1}%
+{\fontsize{16}{19}\selectfont\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\op}{o_{\Prob}}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries\color{link}#1.}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\pagestyle{review}\thispagestyle{opening}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+
+\pdfbookmark[0]{Proposed theorems}{intro}
+{\small\bfseries\color{link}COMPANION PAPER\quad / \quad AI-ASSISTED PREPRINT FOR REVIEW\par}
+{\fontsize{20}{23}\selectfont\bfseries\color{ink}Gaussian windows at fixed size and\\[1pt]the growth of random cube hulls\par}
+{\small\color{muted}kter1\quad\textbar\quad v0.2.0\quad\textbar\quad 26 December 2026\quad\textbar\quad Companion to Parts A and B\par}
+\smallskip
+{\color{link}\hrule height .65pt}
+\medskip
+Choose a uniform random ordering of the $M=2^n$ vertices of the unit cube. Write $A_m$ for the first $m$ vertices and $P_m$ for their convex hull. For a full-dimensional hull write
+\[
+ H_m(t)=(1-t)^{n+1}\sum_{r\ge0}|rP_m\cap\mathbb Z^n|\,t^r.
+\]
+Let $E_1(m)$ mean strict log-concavity of the coefficient sequence and $E_2(m)$ mean that all zeros are simple and negative. Count either event as false in lower dimension. Put $S=3^{n/2}$, $k_0=\lfloor .22n\rfloor$ and $m_0=\lceil n^3 2^{n-k_0}\rceil=o(S)$.
+
+\sub{Proposed theorem 1. One crossing for each property}
+With probability tending to one there are two ranks $m_0<K_1<K_2\le M$ such that, simultaneously for every $m_0\le m\le M$,
+\[
+                     E_L(m)\quad\Longleftrightarrow\quad m\ge K_L,\qquad L=1,2.
+\]
+At every rank from $m_0$ through $K_2-1$ there is exactly one nonreal conjugate pair and $n-3$ simple negative roots. The pair becomes two simple negative roots in a single step. There is no assertion for earlier prefixes $m<m_0$.
+
+\sub{Proposed theorem 2. Fluctuations from geometry}
+Use the centers $c_{L,n}$ of Part B of \emph{Two transitions for Ehrhart numerators of random 0/1 polytopes}, v0.2.0. Section 1 restates their definitions and defines a deterministic pair variance $\omega_n(\lambda)^2$. For fixed $x\in\mathbb R$ and $L=1,2$, put
+\[
+             a_{L,n}=\frac L2 S\omega_n(c_{L,n}),\qquad
+             m=\lfloor Sc_{L,n}+x a_{L,n}\rfloor .
+\]
+Then, with $\Phi$ the standard normal distribution function,
+\[
+ \Prob(E_L(m))\longrightarrow\Phi(x),\qquad
+ \frac{K_L-Sc_{L,n}}{a_{L,n}}\ \Rightarrow\ \mathcal N(0,1).
+\]
+These are marginal limits. The rank width grows exponentially, yet is exponentially smaller than $\sqrt S$. Even its exponential rate varies with dimension. The proposed lower and upper limits of $n^{-1}\log a_{L,n}$ are $0.170102$ and $0.182482$, respectively, rounded to six decimals.
+
+\sub{Joint limits}
+The Gaussian limits in (8) for the two ranks and (7) for independent uniform arrival times have correlations $1/2$ and $1/\sqrt2$, respectively. These statements concern the limiting laws. Geometry drives the first limit and fluctuations in the arrival count drive the second.
+
+\sub{Proof outline}
+\hyperlink{page2.0}{Sections 2--2b} deduce persistence from Part A. \hyperlink{page3.0}{Sections 3--5b} control cancellation in the pair variance. \hyperlink{page6.0}{Sections 6--7} remove sample-size fluctuations and estimate the cubic coefficient. \hyperlink{page8.0}{Sections 8--10} derive the joint laws. \hyperlink{page11.0}{Section 11} discusses prior work.
+
+\head{1}{The centers and the pair variance}
+For a vertex set $A$, let $Q_h(A)$ count the centers of cube faces of dimension at most $h$ missing from $\operatorname{conv} A$, divided by $3^n=S^2$. Set $q=Q_n$. The empty sample misses every center. A face center can only use vertices of its own face in a convex combination. The full collection of centers is $\{0,1,2\}^n/2$, so $q=1-|2\operatorname{conv}(A)\cap\mathbb Z^n|/S^2$.
+
+Write $\E_p$ for expectation under independent selection with $p=\lambda S/M$, $\frac12\le\lambda\le3$. Write $\log$ for the natural logarithm. Set
+\[
+ \rho=\log_2(2/\sqrt3),\quad s=\log\sqrt3,\quad
+ \ell=\lfloor\rho n+\log_2 n\rfloor,\quad k=\ell+10,\quad Q=Q_k,\quad
+ \tau=4^n/S^3 .
+\]
+For large $n$, $k<k_0$. We use the original centers, defined by $c_{L,n}=f_L(c_{L,n})$ with
+\[
+ B(\lambda)=1-\E_p Q_{k_0},\qquad f_1=\sqrt B,\qquad
+ f_2=2\sqrt B-\tau/B .                                           \tag{1}
+\]
+Part B, Sections 1--2, gives $B=1-o(1)$ uniformly and proves that these maps are contractions into $[1/2,3]$ with unique fixed points tending to $L$. In either sampling law at these densities, all $k$-face centers are present except with probability at most
+\[
+ 3^n(e^{-32n}+2(100e)^n 2^{-100n})\le e^{-30n}
+\]
+for large $n$, by the same sections. Higher centers follow by averaging. Thus $q=Q=Q_{k_0}$ except on that event, and $|\E_p Q-(1-B)|\le e^{-30n}$.
+
+\sub{Exact scale}
+Let $D_v$ denote forcing vertex $v$ present minus forcing it absent, keeping all other indicators fixed. Use unordered pairs throughout sums with $v<w$, in any fixed order. Define
+\[
+ C_{vw}=p(1-p)\E_p D_vD_w Q,\qquad
+ \omega=\omega_n(\lambda)=\left(\sum_{v<w} C_{vw}^2\right)^{1/2}.   \tag{2}
+\]
+Thus $\omega^2$ is the variance of the quadratic projection of $Q$ under the product law, by (5). The center in (1), from Part B (9), uses $Q_{k_0}$. The variance in (2) uses $Q_k$. The exact normalization in (2) matters in the limit law.
+
+\sub{Rate formula}
+Write $\HH(r)=-r\log r-(1-r)\log(1-r)$ and $D(z)=z-1-\log z$ for $z>0$. Let $t>0$ solve $(1-\rho)t^2+t-\rho=0$ and set
+\[
+ G=\HH(\rho)+\rho\log(1+t)-\tfrac12\log(1+t^2),\qquad
+ \gamma_0=\tfrac12\log6-G=0.366823807\ldots .
+\]
+Write $\mu_j=p2^j$ and $z_j=\mu_j/(2j)$, reserving $z_j$ here for the mean ratio instead of the grid in Part A. Put $\delta_n(\lambda)=\min_{|j-\ell|\le10}D(z_j)$ over integer $j$. We will prove, uniformly in $\lambda$,
+\[
+ -n^{-1}\log\omega_n(\lambda)=\gamma_0+\rho\delta_n(\lambda)+o(1),
+ \qquad 0\le\delta_n(\lambda)\le D(\log 2)+o(1).                   \tag{3}
+\]
+In particular $\omega\gg e^{-.38n}$ and $\omega=o(S^{-1/2})$. The gap below $.38$ is small and matters in Section 7.
+
+\head{2}{A coverage lemma independent of sample size}
+Call $A$ covered if its hull contains every $k_0$-face center. This condition is preserved by inclusion. For the prefix of length $m_0$ the projection bound in Part A, Section 1 gives failure probability at most
+\[
+ 3^n(1+(2^{k_0}+1)^{k_0+1})e^{-m_0 2^{k_0-1-n}}
+ \le \exp(O(n^2)-n^3/2).
+\]
+Here $.78\log 2<s$. One such event controls all subsequent steps.
+
+\sub{Deterministic coverage lemma}
+For a covered set with $m$ vertices, write $H=\sum h_i t^i$, $N=n+1$ and
+\[
+ F(u)=H(-u/S)=1-au+bu^2+R(u),\quad
+ a=(m-N)/S,\quad b=1-q-(Nm-\tbinom N2)/S^2 .
+\]
+For all sufficiently large $n$, uniformly over every covered set up to and including the whole cube, the hull has dimension $n$, $H$ is monic of degree $n-1$ with positive coefficients, $b=1+o(1)$, and all interior log-concavity comparisons from index 2 on are strict. Put $z=\exp[-\pi\cot(3\pi/N)]$. Then $Sz>3$, $H(-z)>0$ and there are $n-3$ disjoint sign-changing intervals to the left of $-z$. For $|u|\le3$, $R$ and its first two derivatives are $O(\tau)$ and the corresponding tail from degree four is $O((5/9)^n)$. The bounds persist for the tails divided by $u$, with the removable value at zero.
+
+\sub{Proof}
+We use the deterministic arguments of Part A, Sections 1--3, with cutoff $k_0$ throughout. Lemma A.1 itself is stated for a compact parameter range. Coverage here need only hold at $k_0$, which can exceed the cutoff used in that lemma.
+
+In each corner subcube the affine coordinates $g(x_i)=2\min(x_i,1-x_i)$ identify $\sum g(x_i)\ge k_0$ with a cube cut by an integral sum constraint. Its vertices correspond to centers of faces of dimension at least $k_0$, covered by averaging. Thus the hull contains this region. It contains the cube center and all of $\{1,2\}^n/3$ in its interior, since $2n/3>k_0$. Reciprocity gives the degree, monicity and the vanishing reversed losses at indices 0 and 1. A partition into parallel $k_0$-faces forces $m\ge2^{n-k_0}>N$, so $h_1>0$. Counting ternary points and expanding the series gives $a,b$ above, with
+\[
+ q\le\Prob\{\Bin(n,1/3)<k_0\},\qquad
+ |b-1|\le q+(N2^n+\tbinom N2)/3^n=o(1).
+\]
+For dilations at least two the loss bounds use only $k_0/n\le.22$. The linear loss $2^n-m$ is subtracted in Part A (5) and bounded by $2^n$ in (6) and at the outer grid points. Tilting at the neighboring Eulerian coefficient ratio gives Part A (7) and hence the Newton margin. The grid proof now applies unchanged at indices $3,\ldots,n$, and $\log(Sz)\ge ns-N/3$. The tail estimates follow by summing $h_i\le(i+1)^n$ as in Part A, Section 3, also with exponents of $u$ reduced by one.
+
+\head{2b}{Why each property begins exactly once}
+For all sets define $a,b$ by the formulas of Section 2. Set $U_1=U_2=0$ off coverage. All claims about their increments below concern insertions into covered sets.
+
+\sub{Two increasing comparisons}
+For a covered set define
+\[
+ U_1=a-\sqrt b,\qquad
+ U_2=a-\min_{0<u\le3}\big(u^{-1}+bu+R(u)/u\big).
+\]
+The minimum exists by divergence at zero. For a single new vertex, $\Delta a=1/S$. A newly covered ternary point must use the new vertex. Its fixed coordinates force this vertex to lie on the same face, of dimension $<k_0$ by coverage. Hence
+\[
+ |\Delta b|\le S^{-2}\Big(N+\sum_{j<k_0}\binom nj\Big)=o(S^{-1}),
+ \qquad \HH(.22)<s .
+\]
+For dilation three, containment gives every point with at least $3k_0/2$ fractional coordinates. Each free coordinate has two fractional choices. Thus the increment of the lattice count at dilation three is at most $\sum_{j\le .33n}\binom nj2^j\le e^{n(\HH(.33)+.33\log2)}=o(S^2)$. Writing $L_i$ for the lattice count at dilation $i$, we get
+\[
+ \Delta h_3=\Delta L_3-N\Delta L_2+\tbinom N2=o(S^2),
+\]
+since $\Delta L_2\le\sum_{j<k_0}\binom nj=o(S)$. Beyond the cubic term, bound the difference by twice the tail estimate. Since $5/9<1/\sqrt3$, we have $\sup_{0<u\le3}|\Delta R(u)/u|=o(1/S)$. The minimum changes by at most the supremum of the change of the function being minimized. Also $b\to1$ uniformly. Hence both $U_L$ increase by $(1+o(1))/S$ per step.
+
+\sub{Deciding the two events}
+Now $E_1$ is exactly $U_1>0$. If $U_2>0$, $F$ takes a negative value before $3$ or at $3$, giving two more distinct roots by $F(0),F(Sz)>0$. If $U_2\le0$, $F\ge0$ on $[0,3]$, $F(1)\ge0$ gives $a\le2+o(1)$ and $F'(0)<0<F'(3)$. Since $F''=2+o(1)$, the minimum is interior. A positive minimum violates $F'^2-FF''\ge0$ for real-rooted polynomials. A zero minimum would give a double root of $H$ in $[-3/S,0)$, the only repeated root by degree. Then $\gcd(H,H')$ has degree one over $\mathbb Q$, so this root is rational. Since $H$ is monic over $\mathbb Z$, it must be integral, impossible in $(-1,0)$. Counting degrees proves the dichotomy.
+
+\sub{Localization}
+Define $K_L$ as the first success from $m_0$ on, using $M+1$ if absent. The bounds $b=1+o(1)$ and $\sup|R(u)/u|=o(1)$ give $U_L=m/S-L+o(1)$ directly, since $\min_{0<u\le3}(u^{-1}+u)=2$. Thus the scores start negative at $m_0$ and end positive at $M$ on initial coverage. Their strict increase and the uniform estimate give $K_L/S\to L$ there, so $K_1<K_2$. This proves Theorem 1.
+
+\head{3}{What two specified vertices do on one face}
+Fix $.19n\le j\le k$. In a $j$-face, recenter the vertices as sign vectors. Let $R_j(d)$ be the expected mixed difference $D_xD_y$ of the indicator of missing zero for two vertices at distance $d\ge1$. By symmetry we can take $x,y$ uniform conditional on this distance. Set $R_j(0)=0$. With $\eta=t/(1+t)$, also use the average $\bar R_j$ when $x$ is uniform and $y$ is obtained by independently flipping each sign with probability $\eta$. Define
+\[
+ W_j=\Prob(\Poi(\mu_j/2)=j-1),\qquad
+ b_j=\E\frac{j-1}{j-1+\Poi(\mu_j/2)} .
+\]
+We claim that for some $0\le\theta_j(d),\bar\theta_j\le1$,
+\[
+ \begin{aligned}
+ R_j(d)&=W_j(\theta_j(d)-b_j)
+    +O\left(e^{o(n)}\binom jd^{-1}+np\right) &&(1\le d\le j),\\
+ \bar R_j&=W_j(\bar\theta_j-b_j)
+    +O\left(e^{o(n)}(1+t)^{-j}+np\right),&
+ \bar\theta_j&\ge \tfrac12+(1-2\eta)/6-o(1).
+ \end{aligned}                                                    \tag{4}
+\]
+All errors are uniform. We give details because the two-vertex difference can have either sign.
+
+\sub{A random list}
+Replace the other selected vertices by a list of $r\sim\Poi(\mu_j)$ independent uniform signs in dimension $j$. Independent $\Poi(p)$ counts per site give this law. Ignoring repetitions changes the inclusion probability by $O(p^2)$ per site. Allowing the two distinguished sites costs $O(p)$. The total error is $O(p+2^jp^2)=O(np)$, since $\mu_j=O(n)$. The diagonal in the noise average can be discarded at cost $(1+t)^{-j}$ times a constant.
+
+\sub{Counting strict separations}
+Condition first on a list size $r\ge1$, with the pair law fixed. Write $A,B_x,B_y,C$ for the probabilities of missing zero with respectively neither, just $x$, just $y$, or both distinguished points adjoined. The separation is strict by compactness. For the noise law we use the list experiment also on the diagonal until we restore $R_j(0)=0$. Independently reorient each list vector with a fair sign. The law is unchanged. For $B_x$ count sign strings feasible in $W=\{u:u\cdot x>0\}$, and for $C$ intersect this cone with $u\cdot y>0$. Divide the expected count by $2^r$. For $A$ use the first random point as the sole distinguished vector and the remaining $r-1$ as the list.
+
+For completeness, on a current subspace $V$, process a list vector $z$ by adding the counts for the remaining vectors on $V$ and $V\cap z^\perp$. Use this rule when $z$ is nonzero on $V$. Each feasible open convex cell splits precisely when it meets the latter subspace. If $z$ vanishes on $V$, the count is zero. With no vectors left the count is $\ind\{V\cap W\ne\varnothing\}$. Thus leaves correspond to subsets $I$ of restricted vectors. A contributing subset must be independent, have $|I|\le j-1$, and have $V_I=(\operatorname{span} I)^\perp$ meeting $W$. These conditions suffice when no unused vector lies in $\operatorname{span} I$.
+
+This adapts the sign-counting approach of \href{https://www.renyi.hu/~furedi/PUBS3/furedi_054_random_in_d_cube.pdf#page=3}{F\"uredi, Section 3}, to two prescribed points. For Zaslavsky's chamber count in a cone see \href{https://arxiv.org/pdf/1906.00036#page=2}{Dorpalen-Barry, Kim and Reiner, (2)}. We keep the restricted subsets explicit to bound the error from dependent rows.
+
+\head{4}{Degenerate configurations and the sign of the average}
+\sub{Errors per subset}
+Let $q_j^{\rm sing}$ be the singularity probability for a square matrix of independent fair signs. By \href{https://doi.org/10.4007/annals.2020.191.2.6}{Tikhomirov, Annals of Mathematics 191 (2020)}, it is $(1/2+o(1))^j$. For any fixed $I$ of size at most $j-1$, the probability of dependence or an unused vector in its span is at most $(r+1)q_j^{\rm sing}$ by padding each test to $j$ rows. With one distinguished point, $V_I$ meets $W$ unless that point lies in the span, at extra cost at most $q_j^{\rm sing}$.
+
+For $|I|\le j-2$, independence of $I,x,y$ allows both dot products to equal 1 on $V_I$. First pad and bound rank failure under the law of independent uniform sign vectors, including $x,y$. Only then change the pair law. Its density in the two models is respectively
+\[
+ \frac{2^j\ind\{\operatorname{dist}(x,y)=d\}}{\binom jd},
+ \qquad (2/(1+t))^j\,t^{\operatorname{dist}(x,y)}.
+\]
+Let $D_*$ be the corresponding upper bound $2^j/\binom jd$ or $(2/(1+t))^j$. For $|I|=j-1$ choose a unit normal $\nu$ by one deterministic rule from the restricted rows alone, arbitrary on rank failure. Let $\theta$ be the probability that $(\nu\cdot x)(\nu\cdot y)>0$. At full row rank this is exactly the cone test on the line. The rule is the same for all subsets, distances and densities.
+
+\sub{Mixed difference}
+Write $h=j-1$. For each averaged probability below, $\simeq$ allows error at most
+\[
+ (r+3)q_j^{\rm sing}D_*\;2^{-r'}\sum_{i=0}^{h}\binom{r'}i
+ \le (r+3)q_j^{\rm sing}D_* ,
+\]
+with $r'=r-1$ for $A$ and $r'=r$ otherwise. Allow four times the upper bound for the mixed difference. Thus
+\[
+ \begin{aligned}
+ A&\simeq 2^{1-r}\sum_{i\le h}\binom{r-1}i,&
+ B_x=B_y&\simeq 2^{-r}\sum_{i\le h}\binom ri,\\
+ C&\simeq 2^{-r}\left(\sum_{i<h}\binom ri+\theta\binom rh\right),&
+ C-B_x-B_y+A&\simeq 2^{-r}\binom rh(\theta-h/r).
+ \end{aligned}
+\]
+The last equality uses Pascal's rule. For distinct points at $r=0$ the mixed difference is $-\ind\{y=-x\}$, absorbed by (4) since $\binom jj=1$ and under noise antipodes have probability $\eta^j$. For $r\ge h$, the product of $\Prob(\Poi(\mu_j)=r)$ and $2^{-r}\binom rh$ equals $W_j\Prob(\Poi(\mu_j/2)=r-h)$. Averaging the errors costs only a polynomial factor. This gives the two expansions (4).
+
+\sub{Lower bound under noise}
+Conditional on $\nu$, let $f(x)=\operatorname{sign}(\nu\cdot x)$ with ties set to 1. Expand in the orthonormal basis of products of distinct fair signs. With coefficients $\widehat f_J$, independence gives
+\[
+ \E f(x)f(y)=\sum_J(1-2\eta)^{|J|}\widehat f_J^2
+ \ \ge\ (1-2\eta)\sum_i\widehat f_{\{i\}}^2
+ \ \ge\ (1-2\eta)(\E|\nu\cdot x|)^2.
+\]
+The last step projects onto the unit vector $\nu$. The second moment is 1 and the fourth at most 3, so H\"older gives $\E|\nu\cdot x|\ge1/\sqrt3$. Each tie has probability at most $q_j^{\rm sing}$ after averaging the rows. This proves the bound on $\bar\theta_j$ in (4). The lower limit is at least $.6154767$. For $.65\le z_j\le1.5$, concentration of the Poisson variable gives $b_j=1/(1+z_j)+o(1)\le 1/1.65+o(1)$. Hence $\bar\theta_j-b_j>.005$ throughout this range for large $n$.
+
+\head{5}{Matching bounds on the variance}
+Fix a vertex $v$. Write $R_j(d)$ also for the elementary mixed expectation in smaller faces, where $|R_j(d)|\le 2$ suffices. At distance $d\ge1$ the row $S^2\E_pD_vD_wQ$ equals
+\[
+ T(d)=\sum_{j=d}^k V_j(d)R_j(d),\qquad
+ V_j(d)=\binom{n-d}{j-d}=\binom nj\binom jd\big/\binom nd .
+\]
+Indeed only common faces contribute. Put $V_j(d)=0$ if $d>j$. With norm squared $\|T\|^2=\sum_{d=1}^n\binom nd T(d)^2$, symmetry gives $\omega=p(1-p)\sqrt{M/2}\,\|T\|/S^2$.
+
+\sub{Relevant layers}
+Let $\mathcal J=\{1\le j\le k:.65\le z_j\le1.5\}$ and put
+\[
+ A_j^*=\binom nj(1+t)^j(1+t^2)^{-n/2},\qquad
+ \mathcal W=\sum_{j\in\mathcal J}A_j^* W_j.
+\]
+For large $n$, $\mathcal J$ lies within $|j-\ell|\le10$. Indeed $z_{j+1}/z_j=2j/(j+1)$, $z_1=p$, and $z_{\ell-10}<.65$, $z_{\ell+10}>1.5$ uniformly. The first $j$ with $z_j\ge\log2$ has $z_j\le2\log2$. Since $D(2\log2)=D(\log2)<.060$ and $D(.65),D(1.5)>.079$, the minimum defining $\delta_n$ occurs in $\mathcal J$. Stirling gives
+\[
+ W_j=\exp(-jD(z_j)+O(\log n))\quad(j\in\mathcal J),\qquad
+ \mathcal W=\exp\{n(G-\rho\delta_n)+O(\log n)\}.
+\]
+For $.19n\le j\le k$ outside $\mathcal J$, the mass at $j-1$ is bounded on each exterior range by its value at the endpoint $.65j$ or $1.5j$, by monotonicity on either side of $j-1$. Thus $W_j\le e^{-.079j}$ eventually.
+
+\sub{Size of the incidence vectors}
+For every $j=\rho n+\log_2 n+O(1)$ we have $\|V_j\|=O(A_j^*)$. To see this, put $\eta'=t^2/(1+t^2)=\rho\eta$ and let $P_d,P'_d$ be masses at $d$ of $\Bin(j,\eta),\Bin(n,\eta')$. Then
+\[
+ \frac{\|V_j\|^2}{(A_j^*)^2}=\sum_{d=1}^j\frac{P_d^2}{P'_d}
+ \le\max_{0\le d\le j}P_d/P'_d .
+\]
+The successive quotient of the ratios is $(j-d)/(t(n-d))$. The maximum is at $n\eta'+O(\log n)$, within $O(\log n)$ of both means. Both masses there are of order $n^{-1/2}$ by Stirling. For $j\le k$ we also have $V_j\le V_k\binom nj/\binom nk$ componentwise.
+
+\sub{Upper bound}
+The terms $W_j(\theta_j(d)-b_j)$ in (4) contribute at most $O(\mathcal W)$ in norm from $\mathcal J$. The exterior layers and all errors are $o(\mathcal W)$ by the estimates on the next page. Thus $\|T\|=O(\mathcal W)$. The main issue is a matching lower bound despite signed contributions.
+
+\head{5b}{A test for cancellation and the oscillating rate}
+\sub{Error budget}
+The worst leading exponent for $\mathcal W$ is $g_*=G-\rho D(\log2)=0.516675338$ to nine decimals. This includes the normalization $-\tfrac12\log(1+t^2)$ in $G$. The table bounds $n^{-1}\log(\mbox{error norm})$ up to $o(1)$, with rounded rates and gaps to $g_*$.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Source & Bound & Rate & Gap\\
+\midrule
+$j<.19n$ & $G+\HH(.19)-\HH(\rho)$ & .504628302 & .012047036\\
+Exterior Poisson terms & $G-.079\cdot .19$ & .514045927 & .002629410\\
+List approximation & $G-\rho\log 2$ & .385214891 & .131460447\\
+Singularity in (4) & $\HH(\rho)$ & .510650590 & .006024748\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three bounds follow by comparison to $V_k$. For the last use the exact factor $1/\binom jd$ in (4). The squared norm per layer is bounded by
+\[
+             e^{o(n)}\binom nj^2\sum_{d=1}^j\binom nd^{-1}.
+\]
+Here $\binom jd$ cancels before summation over distances. The singularity estimate is asymptotic. We derive no numerical dimension threshold for these laws.
+
+\sub{Lower bound}
+Test the row against $t^d$. By Cauchy--Schwarz and the binomial theorem,
+\[
+ \|T\|\ \ge\ \frac{\sum_{d=1}^n\binom nd t^d T(d)}{(1+t^2)^{n/2}}
+       \ =\ \sum_{j=1}^k A_j^*\bar R_j .
+\]
+Indeed the conditional weights within a $j$-face are exactly the masses of $\Bin(j,\eta)$, with the diagonal contribution set to zero. On $\mathcal J$ the main terms contribute at least $.005\mathcal W$. The other main terms and low layers are negligible by the same bounds as above, using $A_j^*/A_k^*\le\binom nj/\binom nk$ for $j\le k$. The noise errors in (4) contribute at most $e^{o(n)}\sum_{j\le k}\binom nj$ plus the list error. This proves
+\[
+ \|T\|=\Theta(\mathcal W),\qquad
+ \omega=\Theta\!\left(\frac{p\sqrt M}{S^2}\mathcal W\right).
+\]
+Since $n^{-1}\log(p\sqrt M/S^2)\to-\frac12\log6$, this proves (3).
+
+\sub{Why the exponential rate varies}
+At $\lambda=c_{L,n}\to L$, put $y_n=\rho n+\log_2 n+\log_2(2\rho/L)$. For $|j-\ell|\le10$ we have $z_j=2^{j-y_n}(1+o(1))$. Thus $\delta_n$ differs by $o(1)$ from the continuous periodic function $\min_{j\in\mathbb Z}D(2^{j-y_n})$. Its range is $[0,D(\log2)]$ since $D(2z)-D(z)=z-\log2$. The phase visits every open interval modulo one infinitely often. Indeed $\rho$ is irrational by unique factorization. For any prescribed accuracy a fixed finite segment of the rotation by $\rho$ is dense to that accuracy, while $\log_2 n$ changes by $o(1)$ on translates of this segment. The claimed rank exponents are $s-\gamma_0-\rho D(\log2)$ and $s-\gamma_0$.
+
+\head{6}{A Gaussian limit after removing the linear term}
+Under independent sampling let $X_v$ be inclusion indicators, $Y_v=(X_v-p)/\sqrt{p(1-p)}$ and $J=\sum_v X_v$. The products $Y_I=\prod_{v\in I}Y_v$ form an orthonormal basis. Expanding $Q$ gives
+\[
+ Q-\E_p Q=\beta(J-Mp)+\sum_{v<w}C_{vw}Y_v Y_w+\mathcal R,\qquad
+ \beta=\E_p D_v Q.                                               \tag{5}
+\]
+Indeed a coefficient for $I$ equals $[p(1-p)]^{|I|/2}\E_p D_IQ$, with $D_I$ the iterated differences. Vertex transitivity makes $\beta$ independent of $v$. The remainder consists of terms of degree at least three.
+
+\sub{Higher degrees}
+For each triple $I$, apply $D_I$ to the expansion. Orthogonality gives
+\[
+ \E_p\mathcal R^2\le [p(1-p)]^3\sum_{|I|=3}\E_p (D_I Q)^2
+\]
+since each squared coefficient of degree $r\ge3$ is counted $\binom r3$ times on the right. Only faces containing all three vertices contribute. If $d$ coordinates vary across the three vertices, their number among the tested faces is bounded, for $0<x<1$, by
+\[
+ \sum_{j=d}^k\binom{n-d}{j-d}\le x^{d-k}(1+x)^{n-d}.
+\]
+Each summand of $Q$ has third difference bounded by $4/S^2$. Fix the first vertex. For each coordinate the other two give one constant and three varying choices. Squaring and summing yields
+\[
+ \E_p\mathcal R^2\le 16 p^3 M S^{-4} x^{-2k}(1+2x+4x^2)^n.
+\]
+At $x=.18$ the square root is $\exp((-.4126936\ldots+o(1))n)$ or smaller. Thus $\mathcal R=\op(\omega)$.
+
+\sub{Quadratic term}
+Put $B_{vw}=C_{vw}/\omega$ for $v\ne w$ and set the diagonal to zero. This symmetric matrix is distinct from the scalar $B(\lambda)$. Each squared row norm is $2/M$. The smooth replacement below is a case of \href{https://arxiv.org/pdf/math/0503503#page=15}{Mossel, O'Donnell and Oleszkiewicz, Theorem 3.18, H3}. We give the short estimate for this array. Replace the $Y_v$ one at a time by independent standard normals in the characteristic function of $\sum_{v<w} B_{vw} Y_vY_w$. The coefficient $Z_v$ of the variable being replaced is a linear form in the others. For any intermediate mixture,
+\[
+ \E Z_v^2=2/M,\qquad \E Z_v^4=O(p^{-1}M^{-2}),\qquad
+ \E |Z_v|^3=O(p^{-1/2}M^{-3/2}).
+\]
+Expand the fourth power using independence, then use Cauchy--Schwarz. The input third absolute moments are $O(p^{-1/2})$. Taylor expansion to order two cancels the first two moments. The total error at a fixed frequency is $O(1/(p\sqrt M))=o(1)$.
+
+The operator norm is at most the maximum absolute row sum. Summing incidences of common faces gives the bound $2p\sum_{j\le k}\binom nj2^j/(S^2\omega)=o(1)$ by (3). The Gaussian form has law $\frac12\sum_i \lambda_i(Z_i^2-1)$ for independent standard normals $Z_i$ and eigenvalues $\lambda_i$ with $\sum\lambda_i^2=2$ and $\max|\lambda_i|=o(1)$. Its variance is 1 and the sum of fourth moments of its summands tends to zero. Lyapunov's theorem proves asymptotic normality.
+
+\head{6b}{Transfer to a prescribed rank}
+Take a uniform permutation independently of $J\sim\Bin(M,p)$. Then $A_J$ has the Bernoulli law. We will prove for every deterministic $m=Mp+O(S\omega+1)$ that
+\[
+ \frac{Q(A_m)-\E_p Q}{\omega}\ \Rightarrow\ \mathcal N(0,1).        \tag{6}
+\]
+All coefficients in (5) stay at $p$. For harmonic low-degree polynomials compare \href{https://arxiv.org/pdf/1507.02713#page=20}{Filmus and Mossel, Theorem 4.6}. We transfer the full statistic to control the error on a single slice.
+
+\sub{Two influence bounds}
+Set
+\[
+ D_1^*=\frac1{S^2}\sum_{j\le k}\binom nj,\qquad
+ D_2^*=\frac2{S^2}\sum_{j\le k}\binom nj 2^j.
+\]
+The supremum norm of $D_v Q$ is at most $D_1^*$, and $\sum_{w\ne v}\|D_vD_wQ\|_\infty\le D_2^*$ by counting common faces. In particular $S D_1^*=o(1)$ since $\HH(\rho)<s$.
+
+Let $\Delta_r=Q(A_{r+1})-Q(A_r)$ and $G_r=\E(\Delta_r\mid A_r)$. The latter averages $D_v Q(A_r)$ over vertices outside $A_r$. Exchanging a selected and an unselected vertex changes $G_r$ by at most $(2D_2^*+2D_1^*)/(M-r)$. Indeed the two exceptional labels cost $2D_1^*$ and the sum over common labels is bounded by two mixed-difference row sums. Hence for $r=O(S)$,
+\[
+ \operatorname{sd}(G_r)=O(\sqrt S\,D_2^*/M).
+\]
+To see this, expose the first $r$ permutation entries. Two continuations for different next labels can be coupled by transposing the labels. The final sets agree or differ by one exchange. Each conditional expectation increment is thus bounded by the exchange bound. Sum the variances of the orthogonal increments.
+
+Write $g_r=\E\Delta_r$. For $0\le r\le M-2$ take $A=A_r$ and let $v,w$ be the next two vertices. By exchangeability $\E[Q(A\cup\{w\})-Q(A)]=g_r$. Thus
+\[
+ g_{r+1}-g_r=\E\big[Q(A\cup\{v,w\})-Q(A\cup\{v\})-Q(A\cup\{w\})+Q(A)\big].
+\]
+The ordered pair is uniform among distinct labels and $A$ is uniform off it. Averaging the absolute mixed difference over $w$ bounds $|g_{r+1}-g_r|$ by $D_2^*/(M-1)$. Conditional on the incoming vertex $v$, the preceding $r$-set is uniform off $v$. Consequently $\beta=\E g_{J'}$ for $J'\sim\Bin(M-1,p)$ by conditioning the other indicators on their count.
+
+\sub{Summation}
+Fix $C>0$ and condition on any $J$ within $C\sqrt S$ of $Mp$. There are $O_C(\sqrt S)$ steps between $m$ and $J$. Given the full prefix the next vertex is uniform outside it. Thus the sum of $\Delta_r-G_r$ has standard deviation $O_C(S^{1/4}D_1^*)$ by martingale orthogonality. The sum of $G_r-\beta$ has expected absolute value $O_C(SD_2^*/M)$ by the preceding bounds and $\E|J'-r|=O_C(\sqrt S)$. The respective exponential decay rates are at least $.4506$ and $.5879$. Letting $C$ grow after $n\to\infty$, we obtain
+\[
+ Q(A_J)-Q(A_m)=\beta(J-m)+\op(\omega).
+\]
+Since $|\beta(m-Mp)|\le D_1^* O(S\omega+1)=o(\omega)$, (5) and the quadratic limit give (6).
+
+\head{7}{The cubic coefficient at the new scale}
+For either $L$ fix $\lambda=c_{L,n}$ and $m=\lfloor S\lambda+x (L/2)S\omega\rfloor$, with $\omega$ evaluated at this $\lambda$. In the coverage bound for the prescribed rank use $\lambda'=m/S\to L$ in Section 1. In (6) the product law, its expectation and $\omega$ stay at $\lambda$. Since $e^{-30n}=o(\omega)$, we have
+\[
+ Z_n=\frac{q(A_m)-(1-B(\lambda))}{\omega}\ \Rightarrow\ \mathcal N(0,1).
+\]
+Write $B=B(\lambda)$. The formulas for $a,b$ on all sets give
+\[
+ a=\lambda+x(L/2)\omega+o(\omega),\qquad
+ b=B-\omega Z_n+o(\omega),
+\]
+since $n/S=o(\omega)$. To use the original second center we need the error in the cubic coefficient to be smaller than $\omega$.
+
+\sub{Dilation three}
+Every grid point in $\{0,1/3,2/3,1\}^n$ with $j\ge n/4$ fractional coordinates lies in $P_m$ with probability tending to one, simultaneously. To prove this, reflect within the corresponding $j$-face so that the target point is $o=(1/3,\ldots,1/3)$. If missed by a nonempty face sample, the nearest point $y$ yields $w=y-o\ne0$ with
+\[
+               w\cdot(v-o)\ge\|w\|^2>0
+\]
+for every selected vertex $v$ of that face. As in Part A, Section 1, $y$ is the orthogonal projection onto the affine span of at most $j+1$ vertices. There are at most $(2^j+1)^{j+1}$ candidate projections, listed before sampling.
+
+Take $r=\lfloor j/3\rfloor$ if $\sum_i w_i\ge0$ and $r=\lceil j/3\rceil$ otherwise. For each weight-$r$ vertex, the average of $w\cdot(v-o)$ over its $j$ cyclic shifts is nonpositive. At least one shift is forbidden. Each weight-$r$ vertex has $j$ preimages as a pair of input vertex and shift, even for periodic inputs. Hence at least $\binom jr/j$ vertices are forbidden per candidate. The empty face costs even less in probability than missing that many specified vertices. The failure bound per candidate is thus
+\[
+ \exp\left(-\frac mM\frac{\binom jr}{j}\right),\qquad
+ \log\left(\frac mM\frac{\binom jr}{j}\right)
+ \ge n(\HH(1/3)/4-\rho\log 2)-O(\log n).
+\]
+The coefficient of $n$ is positive. This beats the union over $4^n$ targets and $\exp(O(n^2))$ candidates per target.
+
+Consequently the missing fraction at dilation three is at most $\Prob(\Bin(n,1/2)<n/4)\le e^{-n/8}$ with probability tending to one. Write $L_r=|rP_m\cap\mathbb Z^n|$. Then
+\[
+ \frac{h_3}{S^3}=\frac{L_3-NL_2+\binom N2m-\binom N3}{S^3}
+ =\tau+O(\tau e^{-n/8}+n^3/S)
+\]
+on this event. The first error decays at rate $.386624\ldots>.38$. Both errors are $o(\omega)$, as are $\tau^2$ and $(5/9)^n$. This extra coverage estimate is needed because the coarser estimate used for Bernoulli sampling in Part B would not suffice here.
+
+\head{8}{The two crossings and their random times}
+\sub{Marginal limits}
+Work on coverage, losing $o(1)$ in probability. By Taylor expansion at $B\to1$,
+\[
+ U_1=a-\sqrt B+\tfrac12\omega Z_n+\op(\omega).
+\]
+For $U_2$, uniformly on $0<u\le3$ the expression minimized in Section 2b is
+\[
+ u^{-1}+bu-\tau u^2+\op(\omega).
+\]
+Put $u_b=b^{-1/2}\to1$ in probability. The identity
+$u^{-1}+bu-2\sqrt b=b(u-u_b)^2/u$ and $|u^2-u_b^2|\le6|u-u_b|$ show that the minimum is $2\sqrt b-\tau/b+O(\tau^2)+\op(\omega)$. Indeed the quadratic lower bound absorbs the linear loss at cost $O(\tau^2)$, and evaluation at $u_b$ gives the upper bound. Thus
+\[
+ U_2=a-(2\sqrt B-\tau/B)+\omega Z_n+\op(\omega).
+\]
+Using (1) at the relevant $\lambda=c_{L,n}$ gives $2U_L/(L\omega)=x+Z_n+\op(1)$. A continuous normal variable assigns zero mass to the boundary. This proves the event limits. The simultaneous equivalence from Section 2b gives the rank limits. All distributional limits use the original sampling law.
+
+\sub{Bernoulli times}
+Give each vertex an independent uniform label in $[0,1]$. Sort to obtain the permutation and use the first $J(\lambda)$ labels at most $\lambda S/M$. Let $T_L$ be the rescaled label $M/S$ times the $K_L$-th order statistic, with $T_L=0$ if $K_L=M+1$. Then
+\[
+ \sqrt S\,(T_1-c_{1,n},T_2-c_{2,n})\ \Rightarrow\
+ \mathcal N\left(0,\begin{pmatrix}1&1\\1&2\end{pmatrix}\right).     \tag{7}
+\]
+For deterministic $\lambda_L=c_{L,n}+x_L/\sqrt S$, the centered counts divided by $\sqrt S$ have this joint limit. Each vertex contributes a bounded vector before division, and the covariance entries are $\min(\lambda_i,\lambda_j)-\lambda_i\lambda_j S/M$. Apply the triangular array central limit theorem to linear combinations. Since $K_L-Sc_{L,n}=\op(\sqrt S)$, the events $J(\lambda_L)\ge K_L$ yield (7) by continuity and symmetry. This joint timing result also follows from any localization of the ranks to $o_{\Prob}(\sqrt S)$.
+
+\sub{A different joint law for the ranks}
+In the common permutation the corresponding refinement of Theorem 2 is
+\[
+ \left(\frac{K_1-Sc_{1,n}}{a_{1,n}},\frac{K_2-Sc_{2,n}}{a_{2,n}}\right)
+ \ \Rightarrow\ \mathcal N\left(0,\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}\right).
+                                                                    \tag{8}
+\]
+The argument below is separate from the marginal limits. It requires the normalized interaction matrices at the two densities to approach one another. The matrices have nonconstant entries, and their directions must be compared before applying a multivariate Gaussian approximation.
+
+\head{9}{Comparing the pair terms at the two densities}
+\sub{Agreement of halfspace signs at a fixed distance}
+For $j\in\mathcal J$ and $|d-n\eta'|\le n^{2/3}$, we claim $\theta_j(d)=\bar\theta_j+o(1)$ uniformly. Here $d/j\to\eta$. Use the function $f$ from Section 4 for each unit normal, with deterministic tie convention. The tie probabilities averaged over the rows are negligible also at fixed distance, since each marginal is uniform. It suffices to compare $\E f(x)f(y)$. This is a special case of \href{https://arxiv.org/pdf/2002.03296#page=19}{Yu, Theorem 8(3)} applied to $(1+f)/2$, as explained in Section 11. We give a direct proof.
+
+At distance $d$, exactly $d$ uniformly chosen signs are flipped. A product of $r$ given coordinates has correlation $\kappa_r=\E(-1)^{|D\cap I|}$ with its value after the flips, where $I$ is that $r$-set and $D$ is the random $d$-set. Distinct products have zero cross expectation by averaging over $x$. The product expectation for $f$ is therefore $\sum_r\kappa_r F_r$, where $F_r=\sum_{|I|=r}\widehat f_I^2$ and $\sum F_r=1$.
+
+Fix an integer $h>0$. For $r<h$, sampling finitely many coordinates gives $\kappa_r=(1-2\eta)^r+o(1)$. For $h\le r\le j-h$, pair $h$ distinct coordinates of $I$ with distinct ones outside. If any pair has just one flipped member, swapping its two members for the first such pair cancels the sign in the expectation. Hence
+\[
+ |\kappa_r|\le\Prob(\mbox{no pair has just one flip})
+       =(\eta^2+(1-\eta)^2)^h+o(1).
+\]
+The last equality again uses a fixed number of coordinates. For $r>j-h$ the total weight is $o(1)$ because
+\[
+ \sum_r r F_r=\sum_i\Prob(f(x)\ne f(x^{(i)}))
+      =\sum_i|\widehat f_{\{i\}}|\le\sqrt j ,
+\]
+where $x^{(i)}$ flips coordinate $i$. The first equality follows by expanding the squared difference, and the second by monotonicity in each coordinate after changing signs of coordinates with negative weights. The noise coefficients $(1-2\eta)^r$ also decay for $r\ge h$. Take $j\to\infty$ and then $h\to\infty$. The comparison is uniform in the normal and proves the claim.
+
+\sub{A common direction}
+For $|j-\ell|\le10$ the norm of $V_j$ outside $|d-n\eta'|\le n^{2/3}$ is $o(A_j^*)$. Indeed the bounded ratio $P_d/P'_d$ of Section 5 reduces its squared norm after scaling to a constant times a binomial tail tending to zero. Also $\|V_j\|\ge A_j^*(1-(1+t)^{-j})$ by testing against $t^d$. On the central range
+\[
+             \frac{V_{j+1}(d)}{V_j(d)}=\frac{n-j}{j+1-d}
+              =\frac{1-\rho}{\rho-\eta'}+o(1)
+\]
+uniformly. Thus all the $V_j/\|V_j\|$ for these layers are within $o(1)$ in norm of $V_\ell/\|V_\ell\|$. This holds for either density, even when their maximizing layers differ.
+
+\head{10}{Joint convergence of the crossing ranks}
+By (4) and the errors in Section 5b, the row $T$ differs in norm by $o(\mathcal W)$ from
+\[
+           \sum_{j\in\mathcal J}W_j(\bar\theta_j-b_j)V_j .
+\]
+Indeed apply Section 9 on the central distances and the norm tail bound elsewhere. Every coefficient is positive, bounded below by $.005W_j$. The sum of the individual norms is $\Theta(\mathcal W)$. Thus $T/\|T\|$ is within $o(1)$ of $V_\ell/\|V_\ell\|$. Passing to the full unordered arrays multiplies row norms by $\sqrt{M/2}$ by symmetry. Hence the arrays $B_{vw}^{(L)}$ from Section 6 at $p_L=c_{L,n}S/M$ satisfy
+\[
+                   \sum_{v<w} B_{vw}^{(1)} B_{vw}^{(2)}\to1.
+\]
+
+\sub{Joint quadratic approximation}
+Use the uniform labels of Section 8. At each vertex the two standardized indicators have correlation
+\[
+ r_n=\sqrt{\frac{p_1(1-p_2)}{p_2(1-p_1)}}\ \longrightarrow\ 1/\sqrt2.
+\]
+Different vertices remain independent. In any fixed linear combination of the normalized quadratic terms replace the two inputs at each vertex together by a centered Gaussian pair of the same covariance. The Taylor argument of Section 6 applies to their scalar product with the pair of random linear coefficients. The first two moments match conditionally. Bound the absolute third moment using $|a+b|^3\le4(|a|^3+|b|^3)$ and the same marginal estimates, at total cost $O(1/(p_1\sqrt M))=o(1)$.
+
+The resulting Gaussian form can be written in independent normals using a square root of the two-dimensional covariance at each vertex. Its matrix has operator norm $o(1)$ by Section 6 and the bounded norm of the covariance square root. The two forms have variance 1 each and covariance $r_n^2\sum_{v<w}B_{vw}^{(1)}B_{vw}^{(2)}\to1/2$, since only identical pairs survive. Every nonzero linear combination has positive limiting variance. Diagonalization and Lyapunov's theorem give joint normality by the Cram\'er--Wold criterion.
+
+The replacement is also covered by the invariance principle cited in Section 6. The three atoms at a vertex have masses $p_1,p_2-p_1,1-p_2$, the least of order $p_1$. Expand each centered indicator in the two nonconstant members of an orthonormal basis containing 1. After constant rescaling to variance at most 1 the degree is two, with influence $O(1/M)$ per vertex by the row bound. Hypothesis H3 thus gives the same error for the sine and cosine tests.
+
+\sub{Inverting both comparisons}
+The permutation of the labels is independent of their order statistics. Hence the two transfers of Section 6b hold in this common coupling, jointly by a union bound. Take $m_L=\lfloor Sc_{L,n}+x_La_{L,n}\rfloor$ with fixed $x_1,x_2$. Let $(Z_1,Z_2)$ have the centered Gaussian law just obtained. By Sections 2b and 8,
+\[
+ \begin{aligned}
+ \Prob(K_1\le m_1,K_2\le m_2)
+ &=\Prob(U_1(A_{m_1})>0,U_2(A_{m_2})>0)+o(1)\\
+ &\longrightarrow\Prob(Z_1>-x_1,Z_2>-x_2).
+ \end{aligned}
+\]
+Simultaneous sign reversal preserves this law, giving (8).
+
+\head{11}{Related work and scope of the results}
+\sub{Center inclusion and the pair calculation}
+\href{https://www.renyi.hu/~furedi/PUBS3/furedi_054_random_in_d_cube.pdf#page=2}{F\"uredi, Theorem 1.2}, gives a Gaussian transition for the center of a single cube. \href{https://d-nb.info/983177910/34#page=54}{Gillmann, Sections 3.1.2--3.1.4}, treats center inclusion and the face on which a pair is antipodal. For related discrete origin-containment estimates see \href{https://arxiv.org/pdf/2304.13133#page=1}{Tikhomirov, Theorems 1.2 and 1.6}. Here two vertices at distance $d$ contribute on every common tested face of dimension $j\ge d$. They are antipodes only at $j=d$. The main contribution has $d/j\to\eta$. The calculation requires a signed mixed difference, an error bound after fixing the distance, and a lower bound after summing across layers. Sections 3--5b use classical chamber counting and the square-matrix singularity theorem for these purposes.
+
+\sub{Comparing noise models and replacing the inputs}
+For the comparison in Section 9, let $g=(1+f)/2$. It is nonnegative with bounded second moment. For every fixed $h$, its mass at Fourier levels $j-h$ through $j$ is at most $\sqrt j/[4(j-h)]$ by the influence estimate there. This gives the stability condition in \href{https://arxiv.org/pdf/2002.03296#page=19}{Lei Yu, Definition 3 and Theorem 8(3)}. The marginals of $x$ and $y$ are uniform, so the comparison at flip probability $d/j$ transfers back to $f$. The first derivatives of $(1-2u)^r$ are bounded uniformly in $r$ for $u$ near $\eta$, allowing replacement of $d/j$ by $\eta$. Application along any sequence of normals gives uniformity. Ties are removed only after averaging over the restricted rows.
+
+The smooth Gaussian comparison in Sections 6 and 10 uses a standard invariance principle. For other results on joint convergence of degenerate statistics see \href{https://arxiv.org/abs/1603.00804}{D\"obler and Peccati}. Here the work includes proving the size and alignment of the arrays and bounding the error of the full statistic on a prescribed slice.
+
+\sub{An analogue for graph processes}
+In \href{https://arxiv.org/pdf/2312.13823#page=6}{Janson, \emph{Uncovering a graph}, Remark 3.4 and Theorem 3.5}, consider regular graphs with growing sublinear degree. For $0<u\le v<1$, (3.9) and (3.12) give correlations $u(1-v)/(v(1-u))$ and its square root for the limiting fixed-rank and continuous-time processes. Putting $u=v/2$ and then taking $v\downarrow0$ in these kernels gives $1/2$ and $1/\sqrt2$. A global process limit alone does not give the shrinking-time normalization here. The pair weights depend on density, and the crossing ranks require inversion of two different polynomial tests.
+
+\sub{Other counting problems}
+\href{https://arxiv.org/abs/2302.09047}{Janson, Seidler and Zeilberger} count completely occupied subcubes of fixed dimension. Here an antipodal pair suffices to cover a center, and the relevant dimensions grow linearly. \href{https://arxiv.org/abs/2612.27146}{Mart\'in Go\~ni and Prochno} study lattice counts for hulls of Gaussian points in fixed dimension. The present statistic concerns the numerator of a random Ehrhart series in growing dimension.
+
+\clearpage
+\pdfbookmark[0]{References and disclosure}{refs}
+{\fontsize{16}{19}\selectfont\bfseries\color{ink}References and disclosure\par}
+\smallskip
+{\small\raggedright
+\setlength{\parskip}{6pt}
+\textbf{C. D\"obler and G. Peccati.}
+\href{https://arxiv.org/abs/1603.00804}{Quantitative de Jong theorems in any dimension}.
+arXiv:1603.00804.
+
+\textbf{G. Dorpalen-Barry, J. S. Kim and V. Reiner.}
+\href{https://arxiv.org/pdf/1906.00036#page=2}{Whitney Numbers for Poset Cones}.
+arXiv:1906.00036, equation (2), quoting Zaslavsky's formula for cones.
+
+\textbf{Y. Filmus and E. Mossel.}
+\href{https://arxiv.org/pdf/1507.02713#page=20}{Harmonicity and invariance on slices of the Boolean cube}.
+arXiv:1507.02713, Theorem 4.6.
+
+\textbf{Z. F\"uredi.}
+\href{https://www.renyi.hu/~furedi/PUBS3/furedi_054_random_in_d_cube.pdf#page=2}{Random Polytopes in the $d$-Dimensional Cube}.
+Discrete and Computational Geometry 1 (1986), 315--319. Theorem 1.2 and Section 3.
+
+\textbf{R. Gillmann.}
+\href{https://d-nb.info/983177910/34#page=54}{0/1-Polytopes. Typical and Extremal Properties}.
+Dissertation, Technische Universit\"at Berlin, 2007. Sections 3.1.2--3.1.4.
+
+\textbf{S. Janson.}
+\href{https://arxiv.org/pdf/2312.13823#page=6}{Uncovering a graph}.
+arXiv:2312.13823, Remark 3.4 and Theorem 3.5, equations (3.9) and (3.12).
+
+\textbf{S. Janson, B. Seidler and D. Zeilberger.}
+\href{https://arxiv.org/abs/2302.09047}{On the Statistics of the Number of Fixed-Dimensional Subcubes in a Random Subset of the $n$-Dimensional Discrete Unit Cube}.
+arXiv:2302.09047.
+
+\textbf{kter1.} \emph{Two transitions for Ehrhart numerators of random 0/1 polytopes}.
+Companion preprint v0.2.0, 26 December 2026. Part A, Sections 1--3, and Part B, Sections 1--2.
+
+\textbf{J. Mart\'in Go\~ni and J. Prochno.}
+\href{https://arxiv.org/abs/2612.27146}{Fluctuations of the lattice point enumerator of Gaussian polytopes}.
+arXiv:2612.27146.
+
+\textbf{E. Mossel, R. O'Donnell and K. Oleszkiewicz.}
+\href{https://arxiv.org/pdf/math/0503503#page=15}{Noise stability of functions with low influences: invariance and optimality}.
+arXiv:math/0503503, Theorem 3.18 under H3.
+
+\textbf{K. Tikhomirov.}
+\href{https://doi.org/10.4007/annals.2020.191.2.6}{Singularity of random Bernoulli matrices}.
+Annals of Mathematics 191 (2020), 593--634. DOI 10.4007/annals.2020.191.2.6.
+
+\textbf{K. Tikhomirov.}
+\href{https://arxiv.org/pdf/2304.13133#page=1}{On the probability that convex hull of random points contains the origin}.
+arXiv:2304.13133, Theorems 1.2 and 1.6.
+
+\textbf{L. Yu.}
+\href{https://arxiv.org/pdf/2002.03296#page=19}{Edge-Isoperimetric Inequalities and Ball-Noise Stability: Linear Programming and Probabilistic Approaches}.
+arXiv:2002.03296, Definition 3 and Theorem 8(3).
+\par}
+\medskip
+{\color{link}\hrule height .6pt}
+\smallskip
+\textbf{Status and AI assistance.} ChatGPT and Codex helped develop the arguments, search the literature, write and run verification programs, and draft and revise the text. An AI-generated review from Muse informed revisions. The checks test finite identities and bounds. The asymptotic claims require independent mathematical review. No priority claim is made.
+
+\end{document}

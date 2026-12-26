@@ -1,0 +1,2 @@
+Passed 3990 chamber checks for j=1..7, m=1..10
+C-2B+A negative 1086, zero 1114, positive 1790

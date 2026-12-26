@@ -8,11 +8,15 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-TESTS = ("check_finite", "check_eulerian", "check_window", "check_cube")
+TESTS = (
+    "check_finite", "check_eulerian", "check_window", "check_cube",
+    "check_chambers", "check_degenerate", "check_rates", "check_joint",
+)
 FILES = {
     ".gitattributes", ".gitignore", ".github/ISSUE_TEMPLATE/review.md",
     ".github/workflows/verify.yml", "CITATION.cff", "README.md", "REVIEW.md",
     "verify.py", "paper/random-cube-ehrhart.tex", "paper/random-cube-ehrhart.pdf",
+    "paper/fixed-size.tex", "paper/fixed-size.pdf",
     *(f"verification/{name}.py" for name in TESTS),
     *(f"verification/expected/{name}.txt" for name in TESTS),
 }
@@ -58,11 +62,13 @@ def main():
     args = parser.parse_args()
     if sys.version_info < (3, 10):
         raise ValueError("Python 3.10 or later is required")
+    if not __debug__:
+        raise ValueError("Run without -O so the assertions execute.")
     check_manifest()
     if not args.integrity_only:
         for name in TESTS:
             run_test(name)
-        print("All four finite checks passed. The asymptotic proofs require review.")
+        print(f"All {len(TESTS)} finite checks passed. The asymptotic proofs require review.")
 
 
 if __name__ == "__main__":

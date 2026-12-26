@@ -1,0 +1,6 @@
+Sphere multipliers: 252 checks, 42 halfspaces, 20 with ties
+Parity control: fixed distance 1 vs independent flips 1/256
+Incidence rows: 297 norms, tilts and cross-layer products
+Cube transfer: 7 drift identities, 4 product laws, all 256 subsets
+Joint covariance: 6 nested density pairs x 6,561 label configurations
+All independent finite checks passed.

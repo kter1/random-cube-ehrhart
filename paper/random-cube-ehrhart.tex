@@ -6,7 +6,7 @@
 \definecolor{muted}{rgb}{0.30,0.38,0.44}
 \usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
 pdftitle={Two transitions for Ehrhart numerators of random 0/1 polytopes},
-pdfauthor={kter1},pdfsubject={Research preprint v0.1.0 for mathematical review}]{hyperref}
+pdfauthor={kter1},pdfsubject={Research preprint v0.2.0 for mathematical review}]{hyperref}
 \DeclareFontShape{OT1}{cmr}{m}{n}{<5>cmr5<6>cmr6<7>cmr7<8>cmr8<9->cmr10}{}
 \DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
 \DeclareFontShape{OML}{cmm}{m}{it}{<5>cmmi5<6>cmmi6<7>cmmi7<8>cmmi8<9->cmmi10}{}
@@ -21,7 +21,7 @@ pdfauthor={kter1},pdfsubject={Research preprint v0.1.0 for mathematical review}]
 \newcommand{\partnamehere}{A\quad Random hulls}
 \makeatletter
 \def\ps@review{\def\@oddhead{\small\color{muted}Ehrhart numerators of random 0/1 polytopes\hfil\partnamehere}%
-\def\@oddfoot{\small\color{muted}kter1\quad\textbar\quad Review draft v0.1.0\quad\textbar\quad 26 December 2026\hfil{\color{ink}\bfseries\thepage}}%
+\def\@oddfoot{\small\color{muted}kter1\quad\textbar\quad Review draft v0.2.0\quad\textbar\quad 26 December 2026\hfil{\color{ink}\bfseries\thepage}}%
 \let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
 \def\ps@opening{\ps@review\def\@oddhead{}\def\@evenhead{}}
 \makeatother
@@ -42,7 +42,7 @@ pdfauthor={kter1},pdfsubject={Research preprint v0.1.0 for mathematical review}]
 \hypertarget{random-hulls}{}\pdfbookmark[0]{A. Two transitions for random hulls}{partA}
 {\small\bfseries\color{link}PART A\qquad RESEARCH DRAFT FOR INDEPENDENT REVIEW\par}
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}Two transitions for Ehrhart numerators\\[1pt]of random 0/1 polytopes\par}
-{\small\color{muted}kter1\quad\textbar\quad v0.1.0\quad\textbar\quad 26 December 2026\quad\textbar\quad AI-assisted preprint\par}
+{\small\color{muted}kter1\quad\textbar\quad v0.2.0\quad\textbar\quad 26 December 2026\quad\textbar\quad AI-assisted preprint\par}
 \smallskip
 \textbf{Abstract.} For the convex hull of a random subset of cube vertices, we obtain distinct transitions in the Ehrhart numerator. On the scale $\lambda 3^{n/2}$ with fixed $\lambda>0$, strict log-concavity begins at $\lambda=1$. Exactly one nonreal conjugate pair persists for $\lambda<2$. At $\lambda=2$ and above, all roots are simple and negative. These conclusions hold with probability tending to one. Under independent inclusion we also derive Gaussian limits for both event probabilities around shifted centers.
 \par
@@ -108,7 +108,7 @@ Write $V$ for the realized number of vertices. Every selected vertex is extreme,
 \]
 For independent sampling use $\operatorname{Var}V\le\mu$ and Chebyshev's inequality. The fixed sample has only the rounding error. The same estimate works for $\lambda$ varying in a fixed compact subinterval of $(0,\infty)$.
 
-In the rest of the argument assume the center condition and (1). Set $g(u)=2\min(u,1-u)$. Then
+For (2)--(7) and the grid estimates, any integer $1\le k\le .22n$ with all $k$-face centers covered suffices. Set $g(u)=2\min(u,1-u)$. Then
 \[
  P\supseteq\{x\in[0,1]^n:\sum_i g(x_i)\ge k\}.                    \tag{2}
 \]
@@ -179,7 +179,7 @@ By (5) the entire reversed error, or the forward error from degrees at least two
 \]
 Here $e_2=3^n-N2^n+\binom N2$ follows by expanding the cube series. Since $\log(3/2)>1/3$, the combined error decays exponentially, whereas $N/\log^2 n=o(n)$. This proves the signs uniformly. Using $j=2$ would give $1/2$ in place of $1/3$ and lose the positive exponent.
 
-There is therefore at least one zero in each of the $n-3$ disjoint intervals $(-z_{j+1},-z_j)$ for $3\le j\le n-1$. This comparison uses only the center condition. In particular it remains valid if the number of selected vertices is larger than the range considered in (1).
+There is therefore at least one zero in each of the $n-3$ disjoint intervals $(-z_{j+1},-z_j)$ for $3\le j\le n-1$. The comparison uses only coverage. The sample-size estimate (1) enters later, when we locate the remaining two roots.
 
 For bounded real $u$ put
 \[
@@ -345,7 +345,7 @@ For any fixed $\delta>0$, outside an event of probability $o(1)$, $T_n>\delta$ g
 
 For either $L$, the probability that the event differs from $\{T_n>0\}$ is bounded by $\Pr(|T_n|\le\delta)+o(1)$. Taking the upper limit and then letting $\delta$ decrease to zero gives zero by continuity of the normal law. For $Z\sim\mathcal N(x,L)$ the limit is $\Pr(Z>0)=\Phi(x/\sqrt L)$, proving (10).
 
-The normal law uses fluctuations in the sample size. The statement does not extend by this proof to a sample of fixed size. The center in (9) is implicit. The coarser location in Section 1 alone is insufficient to center (10).
+This law comes from fluctuations of the sample size. The companion paper \emph{Gaussian windows at fixed size and the growth of random cube hulls} uses (9) for a narrower fixed-size window. The coarser location in Section 1 alone is insufficient to center (10).
 \newpart{C}{Eulerian sign bounds}{eulerian}{Eulerian sign bounds and perturbations}
 
 The \hyperlink{random-hulls}{random-hull theorem} uses both sign bounds. Theorem C is a separate result on independent relative errors of the monomial coefficients.

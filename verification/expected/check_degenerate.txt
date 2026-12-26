@@ -1,0 +1,3 @@
+Dimension 2: 1,008 degenerate and regular cases passed
+Dimension 3: 87,360 degenerate and regular cases passed
+Total: 88,368
