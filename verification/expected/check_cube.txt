@@ -1,0 +1,5 @@
+65536 subsets, 60879 full-dimensional, 27031 with interior center
+Grid containment at m=1,...,5 passed for [1, 1, 743, 15255] hulls at k=0,...,3
+Coefficient bounds and reverse series at m=0,...,3 passed for all interior-center hulls
+Adding 1111 to 0001 0010 0011 0100 0101 0111 1001 1010 1100 changes h* from (1, 4, 4, 1) to (1, 5, 7, 1)
+Cubic discriminant changes from 5 to -44

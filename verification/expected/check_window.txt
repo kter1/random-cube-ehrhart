@@ -1,0 +1,10 @@
+rho                      0.2075187496  (rounded for display)
+I                        0.0386555545  (rounded for display)
+xi                       0.4331351103  (rounded for display)
+entropy(.22)             0.5269079614  (rounded for display)
+influence decay rate     0.0223981829  (rounded for display)
+sigma rate               0.2746530722  (rounded for display)
+tau rate                 0.2616240719  (rounded for display)
+80 rational tuples passed both critical comparisons
+Strengthened tail bound and grid ordering passed
+999 grid means, 65 ternary layers and their single-vertex incidences passed

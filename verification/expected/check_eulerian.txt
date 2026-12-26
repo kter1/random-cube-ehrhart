@@ -1,0 +1,3 @@
+Eulerian tilts and Newton comparisons 2450
+Signs and (C.1) at 3216 rational nodes
+Second margin (C.2) at 3182 noncentral rational nodes

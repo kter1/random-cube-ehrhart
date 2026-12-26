@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+title: "Verification programs for two transitions for Ehrhart numerators of random 0/1 polytopes"
+message: "Please cite the accompanying preprint and give the version or commit of any programs used."
+authors:
+  - family-names: "kter1"
+version: "0.1.0"
+keywords:
+  - "random polytopes"
+  - "Ehrhart theory"
+  - "real-rootedness"
+  - "log-concavity"
+  - "Eulerian polynomials"
+preferred-citation:
+  type: unpublished
+  title: "Two transitions for Ehrhart numerators of random 0/1 polytopes"
+  authors:
+    - family-names: "kter1"
+  version: "0.1.0"
+  year: 2026
+  notes: "AI-assisted preprint for independent mathematical review, 26 December 2026."

@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=23mm,footskip=12mm,headheight=15pt,headsep=10pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,color}
+\definecolor{ink}{rgb}{0.075,0.19,0.29}
+\definecolor{link}{rgb}{0.025,0.36,0.40}
+\definecolor{muted}{rgb}{0.30,0.38,0.44}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Two transitions for Ehrhart numerators of random 0/1 polytopes},
+pdfauthor={kter1},pdfsubject={Research preprint v0.1.0 for mathematical review}]{hyperref}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<5>cmr5<6>cmr6<7>cmr7<8>cmr8<9->cmr10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5>cmmi5<6>cmmi6<7>cmmi7<8>cmmi8<9->cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5>cmsy5<6>cmsy6<7>cmsy7<8>cmsy8<9->cmsy10}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\partnamehere}{A\quad Random hulls}
+\makeatletter
+\def\ps@review{\def\@oddhead{\small\color{muted}Ehrhart numerators of random 0/1 polytopes\hfil\partnamehere}%
+\def\@oddfoot{\small\color{muted}kter1\quad\textbar\quad Review draft v0.1.0\quad\textbar\quad 26 December 2026\hfil{\color{ink}\bfseries\thepage}}%
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\def\ps@opening{\ps@review\def\@oddhead{}\def\@evenhead{}}
+\makeatother
+\newcounter{sectno}
+\newcommand{\head}[1]{\par\addvspace{10pt}\refstepcounter{sectno}%
+\pdfbookmark[1]{#1}{sec\thesectno}%
+{\fontsize{13}{16}\selectfont\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\newpart}[4]{\clearpage\renewcommand{\partnamehere}{#1\quad #2}%
+\hypertarget{#3}{}\pdfbookmark[0]{#1. #4}{part#1}%
+{\small\bfseries\color{link}PART #1\par}\nobreak
+{\fontsize{18}{22}\selectfont\bfseries\color{ink}#4\par}\smallskip}
+\begin{document}
+\pagestyle{review}\thispagestyle{opening}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\hypertarget{random-hulls}{}\pdfbookmark[0]{A. Two transitions for random hulls}{partA}
+{\small\bfseries\color{link}PART A\qquad RESEARCH DRAFT FOR INDEPENDENT REVIEW\par}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}Two transitions for Ehrhart numerators\\[1pt]of random 0/1 polytopes\par}
+{\small\color{muted}kter1\quad\textbar\quad v0.1.0\quad\textbar\quad 26 December 2026\quad\textbar\quad AI-assisted preprint\par}
+\smallskip
+\textbf{Abstract.} For the convex hull of a random subset of cube vertices, we obtain distinct transitions in the Ehrhart numerator. On the scale $\lambda 3^{n/2}$ with fixed $\lambda>0$, strict log-concavity begins at $\lambda=1$. Exactly one nonreal conjugate pair persists for $\lambda<2$. At $\lambda=2$ and above, all roots are simple and negative. These conclusions hold with probability tending to one. Under independent inclusion we also derive Gaussian limits for both event probabilities around shifted centers.
+\par
+{\small\color{link}\hyperlink{windows}{B\enspace Gaussian refinement}\hfill
+\hyperlink{eulerian}{C\enspace Eulerian sign bounds}\hfill
+\hyperlink{finite}{D\enspace Finite example}\par}
+\smallskip
+{\color{link}\hrule height .6pt}
+
+\head{Theorem A. Two transitions at fixed parameters}
+
+Put $S=3^{n/2}$ and fix $\lambda>0$. Choose vertices of $[0,1]^n$ either independently with probability $p=\lambda S/2^n$ or uniformly without replacement with sample size $\lfloor\lambda S\rfloor$. Let $P$ be their convex hull. With probability tending to one as $n\to\infty$, $P$ has dimension $n$ and its Ehrhart numerator
+\[
+ H(t)=(1-t)^{n+1}\sum_{m\ge0}|mP\cap\mathbb Z^n|t^m=\sum_i h_i t^i
+\]
+has degree $n-1$ and positive coefficients. Count any failure of full dimension as a failure of the proposed conclusions. The empty sample misses all face centers. We use strict log-concavity to mean $h_i^2>h_{i-1}h_{i+1}$ at every interior index. The table holds with probability tending to one.
+
+\par\medskip\begingroup\centering\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.16\linewidth}p{.297\linewidth}p{.467\linewidth}@{}}\toprule
+\textbf{Fixed $\lambda$} & \textbf{Coefficients of $H$} & \textbf{Zeros of $H$}\\\midrule
+$0<\lambda<1$ & $h_1^2<h_0h_2$ & One nonreal conjugate pair and $n-3$ simple negative zeros\\
+$1\le\lambda<2$ & Strictly log-concave & One nonreal conjugate pair and $n-3$ simple negative zeros\\
+$2\le\lambda$ & Strictly log-concave & All $n-1$ simple and negative\\
+\bottomrule\end{tabular}\par\endgroup\medskip
+
+The equality cases here use the sampling rules stated above. Merely assuming the sample size divided by $S$ tends to 1 or 2 does not settle the respective boundary. Section 5 gives the exponential scale of the correction. We do not assume monotonicity under adding vertices.
+
+Every coefficient except $h_1$ is close to its Eulerian counterpart in relative error. On the scale $t=-u/S$ the numerator becomes approximately $1-\lambda u+u^2$. The first log-concavity comparison tests $\lambda^2$ against 1. The discriminant tests it against 4. The work is to control all remaining coefficients and roots and to handle the equalities.
+
+\textbf{How the proof is organized.} The first two sections use simultaneous coverage of face centers to bound the lost lattice points in every dilation. Section 3 transfers alternating signs from the Eulerian polynomial to the random numerator. Lemma A.1 collects the uniform estimates needed when the sampling parameter varies with dimension. Sections 4 and 5 handle the exact endpoints and nearby sequences.
+
+The \hyperlink{windows}{Gaussian refinement} uses Lemma A.1 and the second-dilation count. The main proof requires the two \hyperlink{eulerian}{Eulerian sign bounds}, but does not require the sharp perturbation asymptotic. \hyperlink{finite}{Part D} gives a finite example and tests the endpoints.
+
+\textbf{Earlier center estimates.} \href{https://www.renyi.hu/~furedi/PUBS3/furedi_054_random_in_d_cube.pdf#page=2}{F\"uredi, Theorem 1.2} gives a Gaussian limit for containing the center of a single cube at a prescribed sample size. \href{https://d-nb.info/983177910/34#page=54}{Gillmann, Section 3.1.2} gives related bounds for uniform subsets and independent inclusion. Here we need simultaneous coverage over many faces. We give a direct bound to track uniformity in the sample size.
+
+\clearpage
+\setlength{\parskip}{3.6pt plus 1pt minus 1pt}\head{1. What the random hull contains}
+
+Put $\rho=\log_2(2/\sqrt3)\approx0.207519$ and $k=\lceil\rho n+\sqrt n\rceil$. For sufficiently large $n$, $k\le0.22n$. With probability tending to one, the hull contains \textbf{the center of every $k$-dimensional face} of the cube.
+
+To prove this, fix a face with center $o$. If no vertex of the face is selected, all its $2^k$ vertices have been missed. Otherwise suppose the hull of the selected vertices in the face misses $o$. Let $y$ be its nearest point to $o$. Every selected vertex $v$ there satisfies
+\[
+ (v-y)\cdot(y-o)\ge0 .
+\]
+The inequality follows by taking the right derivative of the squared distance to $o$ along the segment from $y$ to $v$. By Carath\'eodory's theorem, write $y=\sum_i c_i v_i$ using at most $k+1$ selected vertices with $c_i>0$ and $\sum_i c_i=1$. The weighted sum of the left sides is zero. Each is nonnegative, so $(v_i-y)\cdot(y-o)=0$ for every $i$. Thus $y$ is the orthogonal projection of $o$ onto the affine span of those vertices.
+
+\textbf{Counting possible projections.} Before sampling, list all projections obtained from nonempty lists of at most $k+1$ vertices of this face. Padding with a blank gives at most $(2^k+1)^{k+1}$ candidates. For each $y\ne o$, the inner products for $v$ and its antipode $2o-v$ sum to $-2\|y-o\|^2<0$. Hence at least $2^{k-1}$ face vertices lie in the fixed set where the inequality fails. If this $y$ occurs, the sample must miss that set. We never condition on which span the sample determines.
+
+Write $M=2^n$ and let $\mu$ be the expected or prescribed sample size. The chance of missing $r$ specified vertices is $(1-p)^r\le e^{-\mu r/M}$ under independent inclusion. Without replacement it is zero if $\mu>M-r$, and otherwise it is
+\[
+ \prod_{i=0}^{\mu-1}\left(1-\frac{r}{M-i}\right)
+ \le (1-r/M)^\mu\le e^{-\mu r/M}.
+\]
+There are $\binom nk 2^{n-k}\le3^n$ faces of dimension $k$. Adding the empty-face case to the list of candidates and summing over faces gives the failure bound
+\[
+ 3^n\big(1+(2^k+1)^{k+1}\big)\exp(-\mu 2^{k-1-n}).
+\]
+As $S=2^{(1-\rho)n}$, $\mu 2^{k-1-n}\ge(\mu/S)2^{\sqrt n-1}$. This beats the $O(n^2)$ logarithm of the prefactor uniformly when $\mu/S$ is bounded below by a positive constant. No independence between faces is used.
+
+Write $V$ for the realized number of vertices. Every selected vertex is extreme, and no other binary point belongs to the hull. In either model, with probability tending to one,
+\[
+ |V/S-\lambda|\le 2e^{-0.1 n}.                                  \tag{1}
+\]
+For independent sampling use $\operatorname{Var}V\le\mu$ and Chebyshev's inequality. The fixed sample has only the rounding error. The same estimate works for $\lambda$ varying in a fixed compact subinterval of $(0,\infty)$.
+
+In the rest of the argument assume the center condition and (1). Set $g(u)=2\min(u,1-u)$. Then
+\[
+ P\supseteq\{x\in[0,1]^n:\sum_i g(x_i)\ge k\}.                    \tag{2}
+\]
+Indeed, reflect coordinates to work in the subcube of side $1/2$ nearest a specified corner. There the $y_i=g(x_i)$ are affine coordinates ranging over $[0,1]$. The polytope $\sum y_i\ge k$ in this cube has binary vertices. Two fractional coordinates permit an opposite perturbation, and a single fractional coordinate cannot make the integral constraint tight. Each such binary vertex maps back to a face center with at least $k$ free coordinates. A higher-dimensional center is the average of centers of $k$-faces by freezing the extra coordinates in every possible way. This proves (2) in each region. In particular the cube center is interior to $P$.
+
+\clearpage
+\setlength{\parskip}{3.6pt plus 1pt minus 1pt}\head{2. All but one coefficient}
+
+Let $L(m)=|mP\cap\mathbb Z^n|$ and let $L^\circ$ count interior lattice points. The cube has no interior lattice point at dilation 1 and just one at dilation 2, which (2) retains. Hence $H$ has degree $d=n-1$ and $h_d=1$ by \href{https://matthbeck.github.io/papers/crt.pdf#page=184}{Ehrhart reciprocity}. The unit cube has numerator $A_n(t)=\sum e_i t^i$, the Eulerian polynomial. Write $D=A_n-H$ and $D^\vee(t)=t^d D(1/t)$. \href{https://doi.org/10.1006/eujc.1993.1028}{Stanley's monotonicity theorem} gives nonnegative coefficients for both differences. With $N=n+1$, reciprocity and symmetry of $A_n$ give
+\[
+ \begin{aligned}
+ D(t)/(1-t)^N &= \sum_{m\ge0}\big((m+1)^n-L(m)\big)t^m,\\
+ D^\vee(t)/(1-t)^N &= \sum_{m\ge0}\big((m+1)^n-L^\circ(m+2)\big)t^m.
+ \end{aligned}                                                   \tag{3}
+\]
+The shift is two because $t^{n+1}H(1/t)=t^2 H^\vee(t)$, where $H^\vee(t)=t^dH(1/t)$. We use no symmetry of $H$. In particular $h_0=1$, $h_1=V-N$, $D_1=2^n-V$. The reversed losses vanish for $m=0,1$ because every point of $\{1,2\}^n/3$ lies strictly inside (2). In general $mP+\mathbf1\subset\operatorname{int}((m+2)P)$ by the interior point at dilation two. Thus the reversed loss is bounded by the forward loss at each $m$.
+
+For $m\ge2$ take independent $Y_i$ uniform on $\{0,\ldots,m\}$. The fraction of missing points is at most
+$\Pr(\sum_i g(Y_i/m)<k)$. The mean of one summand is at least $1/3$. In fact for both $m=2a$ and $m=2a+1$ it is $a/(2a+1)$ by summing distances from the nearer endpoint. The summands lie in $[0,1]$, so Hoeffding's inequality bounds the probability by $\exp(-2n(1/3-0.22)^2)$. For $m\ge500$ we have a stronger estimate. Count the distances $\min(Y_i,m-Y_i)$ from an endpoint by weak compositions, allowing two choices of side per coordinate. The missing fraction is at most
+\[
+ \frac{2^n\binom{n+\lfloor km/2\rfloor}{n}}{(m+1)^n}
+ \le \big[e(0.22+2/m)\big]^n\le(0.61)^n,                       \tag{4}
+\]
+using $\binom bn\le(eb/n)^n$.
+
+Let $D_{\ge2}=D-D_1t$. For $0<z<1$ divide the series (3) by $\sum_{m\ge0}(m+1)^n z^m$. In the forward series subtracting $D_1z/(1-z)^N$ removes the $m=1$ loss and only reduces later contributions. Thus for some absolute $\gamma>0$,
+\[
+ \frac{\max(D_{\ge2}(z),D^\vee(z))}{A_n(z)}
+ \le e^{-\gamma n}.                                             \tag{5}
+\]
+At $z=1$ use continuity. At $1/n\le z\le1$ the stronger bound
+\[
+ \frac{\max(D(z),D^\vee(z))}{A_n(z)}\le(0.62)^n                  \tag{6}
+\]
+holds for large $n$. Indeed (4) suffices for $m\ge500$. For $m<500$ bound all terms, including the linear one, by $500^{n+1}$ in total. The denominator has the term $(J+1)^nz^J$ for $J=\lfloor n/\log n\rfloor$, which is at least $(J+1)^ne^{-n}$. The ratio decays faster than any fixed exponential.
+
+For $2\le i\le d/2$, take $z=e_{i-1}/e_i\le1$. By log-concavity of the Eulerian row, $e_i z^i$ is a largest term of $A_n(z)$, which has $n$ terms. Apply (5) to that single term of $D_{\ge2}$. For $d/2<i<d$ use $D^\vee$ at index $d-i$. This works even for $d-i=1$ since the reversed series already has zero linear loss. The case $i=d$ is exact. This proves
+\[
+ 0\le 1-h_i/e_i \le n e^{-\gamma n}\qquad (2\le i\le d).       \tag{7}
+\]
+Eulerian real-rootedness follows also from the \hyperlink{eulerian}{sign lemma}. Newton's inequalities imply $\sqrt{e_{i-1}e_{i+1}}/e_i\le d/(d+2)$. Thus (7) and $h_j\le e_j$ give strict log-concavity at every interior index $i\ge2$ for large $n$. The remaining comparison is $h_1^2>h_2$.
+
+\clearpage
+\setlength{\parskip}{5pt plus 1pt minus 1pt}\head{3. Two roots near the origin}
+
+Use the \hyperlink{eulerian}{Eulerian grid} of Part C, with $x_j=\pi\cot(\pi j/N)$ and $z_j=e^{-x_j}$. We claim $\operatorname{sign}H(-z_j)=(-1)^{j-1}$ for every $3\le j\le n$. Set $w=e^{-|x_j|}$. Nonnegativity of the coefficients of the deficits gives
+\[
+ \frac{|D(-z_j)|}{A_n(z_j)} \le
+ \begin{cases}
+ D(w)/A_n(w) & x_j\ge0,\\
+ D^\vee(w)/A_n(w) & x_j<0 .
+ \end{cases}
+\]
+In the second case $w=1/z_j$, $D(-z_j)=(-z_j)^dD^\vee(-w)$ and $A_n(z_j)=z_j^d A_n(w)$. We compare this error to $|A_n(-z_j)|/A_n(z_j)$ at the original index $j$.
+
+\textbf{Central nodes.} If $|x_j|\le\log n$ then $1/n\le w\le1$. By (6) the error is at most $(0.62)^n=o((2/\pi)^N)$, strictly smaller for large $n$ than the margin $\tfrac14(2/\pi)^N$ of the sign lemma.
+
+\textbf{Outer nodes.} When $|x_j|>\log n$, the other bound of the sign lemma gives
+\[
+ \frac{|A_n(-z_j)|}{A_n(z_j)}
+ \ge\frac14\exp\!\left(-\frac{\pi^2 N}{2x_j^2}\right)
+ \ge\frac14\exp\!\left(-\frac{\pi^2 N}{2\log^2 n}\right).
+\]
+By (5) the entire reversed error, or the forward error from degrees at least two, is at most $e^{-\gamma n}$. In the forward case $j\ge3$ implies $x_j\le N/j\le N/3$. Retain $e_2 w^2$ in $A_n(w)$ to bound the extra linear term by
+\[
+ \frac{D_1 w}{A_n(w)}\le\frac{2^n e^{N/3}}{3^n-N2^n+\binom N2}
+ =O\!\left(e^{-(\log(3/2)-1/3)n}\right).
+\]
+Here $e_2=3^n-N2^n+\binom N2$ follows by expanding the cube series. Since $\log(3/2)>1/3$, the combined error decays exponentially, whereas $N/\log^2 n=o(n)$. This proves the signs uniformly. Using $j=2$ would give $1/2$ in place of $1/3$ and lose the positive exponent.
+
+There is therefore at least one zero in each of the $n-3$ disjoint intervals $(-z_{j+1},-z_j)$ for $3\le j\le n-1$. This comparison uses only the center condition. In particular it remains valid if the number of selected vertices is larger than the range considered in (1).
+
+For bounded real $u$ put
+\[
+ F(u)=H(-u/S)=1-a u+b u^2+R(u),\qquad a=h_1/S,\quad b=h_2/S^2.
+\]
+\textbf{The remaining terms.} We have $0\le h_i\le e_i\le(i+1)^n$. The last inequality follows by retaining the $e_i$ term in $[t^i]\big(A_n(t)/(1-t)^N\big)=(i+1)^n$. For $|u|\le3$ the degree-$i$ term and its first two derivatives are bounded by $i^2 3^i((i+1)3^{-i/2})^n$ for $i\ge3$. The consecutive ratios of these bounds are at most $(16/3)(5/(4\sqrt3))^n$, which tends to zero. Thus for derivative orders zero through two the tail from degree three is $O((4/\sqrt{27})^n)$ and the tail from degree four is $O((5/9)^n)$.
+
+\clearpage
+\hypertarget{uniformlemma}{}\head{Lemma A.1. Uniform estimates for varying sample sizes}
+
+Fix $0<\lambda_-\le\lambda_+<\infty$ and allow the nominal parameter $\lambda$ to vary in $K=[\lambda_-,\lambda_+]$ with $n$. In either sampling law, let $E_{n,\lambda}$ be the event of coverage of every $k$-face center together with (1). For all sufficiently large $n$,
+\[
+ \sup_{\lambda\in K}\Pr(E_{n,\lambda}^{\,c})
+ \le 3^n\big(1+(2^k+1)^{k+1}\big)e^{-\lambda_- 2^{\sqrt n}/4}
+       +\frac{\lambda_+ e^{0.2n}}{4S}=o(1).
+\]
+On this event, uniformly on $K$, the hull has full dimension, (2) through (7) hold in their stated ranges, and $H$ has degree $n-1$, positive coefficients and $h_0=h_{n-1}=1$. Put $v=V/S$ and $q=1-L(2)/3^n$. Then
+\[
+ a=v-N/S,\qquad
+ b=1-q-\frac{NV-\binom N2}{S^2}=1-q+O_K(n/S).
+\]
+The bounds on the tails of $F$ and its first two derivatives, and the grid signs for $3\le j\le n$ hold on this event. In particular the following tests are valid.
+
+\textbf{Coefficient test.} Strict log-concavity holds exactly when $a^2>b$.
+
+\textbf{Root tests.} If $F(u)<0$ for some $0<u\le3$, all $n-1$ zeros are simple and negative. If $F'(u)^2-F(u)F''(u)<0$ at any real $u$, there is exactly one conjugate pair of nonreal zeros and all $n-3$ other zeros are simple and negative.
+
+\textbf{Proof.} For large $n$ both laws have $\mu\ge\lambda_- S/2$. Section 1 gives the first error term. Chebyshev gives the second since $\operatorname{Var}(V)\le\lambda_+ S$ for independent sampling. The fixed size has rounding error below $1/S$ in $v$. The geometric, coefficient, grid and derivative bounds just proved depend only on coverage and $n$. On (1), $V=O_K(S)$ and $V>N$, so $h_1>0$. Expanding the series gives the formulas for $a,b$. Equation (7) gives the remaining positivity, and Section 2 leaves just the first log-concavity comparison.
+
+Since $S z_3\ge S e^{-N/3}\to\infty$, we have $-z_3<-u/S<0$ for $0<u\le3$ and large $n$. Both $H(-z_3)$ and $H(0)$ are positive. A negative value between them gives two further distinct roots, exhausting the degree. For the second test, if all roots $r_i$ of $F$ were real, logarithmic differentiation away from the roots would give
+\[
+ F'(u)^2-F(u)F''(u)=F(u)^2\sum_i (u-r_i)^{-2}\ge0
+\]
+with the inequality extending to the roots by continuity. A violation forces at least two nonreal roots. The $n-3$ grid intervals then exhaust the remaining degree, proving the lemma.
+
+\textbf{Application at fixed parameters.} By (1) and (7), $a\to\lambda$ and $b\to1$. Thus $a^2-b\to\lambda^2-1$. For $\lambda>2$ use $F(1)\to2-\lambda<0$. For $\lambda<2$ put $u=a/(2b)$. Here $F'^2-FF''\to-2(1-\lambda^2/4)<0$. Lemma A.1 establishes the table away from equality. These sign limits alone cannot decide a sequence approaching equality.
+
+\clearpage
+\head{4. Why both exact boundary values are on the positive side}
+
+In the ternary grid $\{0,1,2\}^n/2$, a point with $j$ middle coordinates is the center of a $j$-face. The distribution of $j$ in the uniform grid is $\operatorname{Bin}(n,1/3)$. Write
+\[
+ I=\rho\log(3\rho)+(1-\rho)\log(3(1-\rho)/2)
+ \approx0.03865555 .
+\]
+The fraction $q=1-L(2)/3^n$ of missing points satisfies
+\[
+ q=\exp(-I n+o(n)).                                             \tag{8}
+\]
+For the upper bound (2) shows that only layers $j<k$ can contribute. Their total mass is at most $n$ times the largest such layer for large $n$, the one at $k-1$. For the lower bound take $l=\lfloor\rho n-\sqrt n\rfloor$. Each selected vertex belongs to $\binom nl$ faces of dimension $l$, of which there are $2^{n-l}\binom nl$ in total. At most the fraction $V/2^{n-l}=O(2^{-\sqrt n})$ of them meet the sample. A point of a cube face can only be a convex combination of vertices on that face, by its fixed coordinates. Thus almost every center in this layer is absent. Both bounding layer masses are $\binom nj 2^{n-j}/3^n=\exp(-In+o(n))$ by Stirling's formula since $j/n\to\rho$.
+
+Expanding the numerator at degree two gives
+\[
+ b=\frac{L(2)-NV+\binom N2}{3^n}
+ =1-\exp(-I n+o(n)).
+\]
+The correction terms are negligible by $V=O(S)$. Moreover $a=\lambda+O(e^{-0.1n})$ and $4/\sqrt{27}<e^{-0.1}$, while $0<I<0.1$. The deficit $1-b$ in the quadratic coefficient therefore dominates the sampling error and the cubic tail. At $\lambda=1$ this yields $a^2>b$. At $\lambda=2$ it yields $F(1)<0$. This finishes the table.
+
+\head{5. How far the conclusion extends}
+
+For $\lambda_n=L-e^{-\alpha n}$ with $L=1$ or $2$ and fixed $\alpha>0$, the corresponding property holds with probability tending to one when $\alpha>I$ and fails with probability tending to one when $\alpha<I$. For $L=1$ compare $a^2$ to $b$. For $L=2$ and $\alpha>I$ use $F(1)<0$. If $\alpha<I$, at $u=a/(2b)$ one has $F'^2-FF''=(a^2-4b)/2+O((4/\sqrt{27})^n)<0$ by (8). Lemma A.1 applies to these sequences. The layer bounds proving (8) use only $V=O_K(S)$ and coverage, so their exponential rates are uniform as well. The \hyperlink{windows}{finer analysis} handles $\alpha=I$ and describes the Gaussian transition for independent sampling.
+
+For either model with $\mu\ge(2+\varepsilon)S$ for fixed $\varepsilon>0$, the all-real conclusion also holds with probability tending to one. The face event only becomes more likely, and $V\ge(2+\varepsilon/2)S$ with probability tending to one by a coupling to the smaller sample. This is enough for $F(1)<0$ since $b\le1$ and the tail estimate is uniform. No monotonicity of real-rootedness is used.
+
+\textbf{Related models.} \href{https://doi.org/10.1002/rsa.3240030107}{Dyer, F\"uredi and McDiarmid} study volume under independent draws with replacement. \href{https://arxiv.org/abs/math/0306246}{Kaibel and Remshagen} study graph density for uniform subsets and \href{https://arxiv.org/abs/2604.09520}{Guo and Tomon} study expansion at constant inclusion probability. Here the statistics are coefficients and zeros of the Ehrhart numerator.
+\newpart{B}{Gaussian refinement}{windows}{Location and width of the transitions}
+
+All asymptotics use natural logarithms unless a base is marked. The main note is Part A. Equation numbers (1) through (8) refer to that part.
+
+Keep $S=3^{n/2}$, $\rho=\log_2(2/\sqrt3)$ and $I=\rho\log(3\rho)+(1-\rho)\log(3(1-\rho)/2)$. Use the nominal parameter $\lambda\in[1/2,3]$ of Part A. Thus $\mu=\lambda S$ under independent selection and $\mu=\lfloor\lambda S\rfloor$ under fixed-size selection. Let $q$ be the fraction of points missing from the ternary grid, as in (8) of the main note. Put
+\[
+ \xi=\log_2\!\frac{1-\rho}{2\rho}-\tfrac12\approx0.433135,\qquad
+ w_n=n^\xi e^{-In}.
+\]
+
+\head{1. Location to within a constant factor, in both sampling models}
+
+We have $q=\Theta(w_n)$ with probability tending to one, with constants uniform in this range of $\lambda$. In particular $\lambda=L-e^{-In}$ is on the positive side of the respective transition for $L=1,2$, since $\xi>0$. For fixed-size sampling use $\mu=\lfloor(L-e^{-In})S\rfloor$, as $1/S=o(w_n)$.
+
+To see this, put $l=\lfloor\rho n+\log_2 n\rfloor$ and consider cube faces of dimensions $j_-=l-10$ and $j_+=l+10$. For a fixed $j$-face the mean number selected is $\mu 2^{j-n}$. Since $n/2<2^{l-\rho n}\le n$, this mean is below $3n/2^{10}<0.004n$ for $j_-$ and at least $512n(1/2-1/S)\ge250n$ for $j_+$ when $n$ is large. The variance is bounded by the mean in both models, since distinct selection indicators have nonpositive covariance in the fixed-size model.
+
+In a fixed $j_-$-face, with probability tending to one, at most $j_-/2$ vertices are chosen by Chebyshev's inequality. Conditional on their count, they are uniform without replacement. Recenter and rescale them to sign vectors. A linear space of dimension $i$ contains at most $2^i$ sign vectors since some $i$ coordinates determine a point of the space. At step $i+1$ the probability of linear dependence on the previous vectors is at most $2^i/(2^{j_-}-i)$. Summing through $i<j_-/2$ gives $o(1)$. Linearly independent vectors cannot contain zero in their convex hull, and the empty set misses it as well. Thus the expected fraction of these centers present is $o(1)$. By Markov, at least half are missing with probability tending to one.
+
+For the upper bound we cover every $j_+$-face. For a fixed such face the probability of fewer than $100n$ selected vertices is at most $e^{-32n}$. Indeed, if $X$ is the count and $m=\mathbb E X\ge250n$, then $\mathbb E 2^{-X}\le e^{-m/2}$. This is immediate for independent sampling. For fixed sample size, the product of the sampled weights, $1/2$ on the face and one elsewhere, has expectation at most the mean weight raised to the sample size. Averaging a pair at fixed sum cannot decrease any elementary symmetric sum. Iterating to equal weights gives the bound. Now use $2^{100n}e^{-125n}<e^{-32n}$.
+
+Conditioned on at least $100n$ selected points, choose $100n$ of them uniformly. Their law in the face is uniform without replacement. If the whole sample misses the center, so does this subset. We can obtain the subset by conditioning independent uniform draws on distinctness. The probability of a repeated draw is at most $\binom{100n}{2}2^{-j_+}=o(1)$. We first bound failure for the unconditioned independent list and then pay a factor of at most two for distinctness. For independent recentered sign vectors, multiplying each by an extra independent fair sign preserves the joint law. If zero is outside their hull, a linear functional makes them all strictly positive. For any fixed list of $M=100n$ vectors, at most $\sum_{i=0}^{j_+}\binom Mi$ choices of signs can do this. Indeed the normal vectors to separating hyperplanes lie in cells of the arrangement of $M$ hyperplanes in dimension $j_+$. Adding a hyperplane increases the cell count by at most the number of cells cut out on it by the earlier ones. Induction gives the stated binomial sum, also in degenerate configurations. This is the classical hyperplane counting argument related to \href{https://isl.stanford.edu/~cover/papers/paper2.pdf}{Cover's function-counting theorem}.
+
+\clearpage
+Since $j_+\le n$, the sum is at most $(100e)^n$ by bounding it by $100^n(1+1/100)^M$. The probability of missing the center is at most $e^{-32n}+2(100e)^n 2^{-100n}$. There are at most $3^n$ such faces. Even after multiplication by $3^n$ the two terms sum to $o(w_n)$ since $32-\log 3>I$ and $100\log 2-\log(300e)>I$. All larger faces then have their centers in the hull by averaging.
+
+The uniform ternary layer masses $p_j=\binom nj 2^{n-j}/3^n$ have ratios $p_{j-1}/p_j=2j/(n-j+1)$ bounded away from one on the low side through $j_+$. Also $p_{l\pm10}=\Theta(p_l)$. These statements and the two face bounds squeeze $q$ between constant multiples of $p_l$ with probability tending to one. Stirling's formula gives
+\[
+ \log p_l=-nI+\left(\frac{\log((1-\rho)/(2\rho))}{\log2}-\frac12\right)\log n+O(1).
+\]
+Here the Taylor remainder is $O((\log n)^2/n)$ and flooring changes the exponent by $O(1)$. This proves the claim. For $\lambda=L-e^{-In}$ the deficit $q$ dominates $e^{-In}$ since $\xi>0$. Lemma A.1 now gives $a^2-b=q+o(q)$ for $L=1$ and $F(1)=-q+o(q)$ for $L=2$ on events of probability tending to one.
+
+\head{2. A deterministic centering for independent sampling}
+
+In the rest of the note select vertices independently at probability $\lambda S/2^n$. Put
+\[
+ \sigma=3^{-n/4}=S^{-1/2},\qquad \tau=(4/\sqrt{27})^n .
+\]
+Let $Q$ be the number of absent ternary points with at most $\lfloor0.22n\rfloor$ middle coordinates, divided by $3^n$. Define $B_n(\lambda)=1-\mathbb E_\lambda Q$. These are explicit finite expectations, with no claim that computing them exactly is efficient. Define the two centers $c_{1,n}$ and $c_{2,n}$ as fixed points of
+\[
+ f_{1,n}(\lambda)=\sqrt{B_n(\lambda)},\qquad
+ f_{2,n}(\lambda)=2\sqrt{B_n(\lambda)}-\tau/B_n(\lambda).          \tag{9}
+\]
+For all sufficiently large $n$ each has a unique fixed point in $[1/2,3]$, with $L-c_{L,n}=\Theta(w_n)$.
+
+On the event of \hyperlink{uniformlemma}{Lemma A.1}, every layer above $\lfloor0.22n\rfloor$ is covered by (2), hence $Q=q$. This holds with probability tending to one uniformly in $\lambda$. Also $\mathbb E Q=\Theta(w_n)$ uniformly. For the upper bound use the deterministic binomial tail from Section 1 plus the probability that some $j_+$-face fails, at most $3^n(e^{-32n}+2(100e)^n2^{-100n})=o(w_n)$. The lower bound follows from the $j_-$ layer.
+
+Changing one vertex can affect at most $M_n=\sum_{j\le0.22n}\binom nj$ of the tested points, since a face center can use only vertices on that face. Write $\mathcal H(t)=-t\log t-(1-t)\log(1-t)$. By the binomial theorem, $M_n\le\exp(n\mathcal H(0.22))=o(S)$, since $\mathcal H(0.22)<0.527<\log\sqrt3$. Couple two samples using the same uniform random numbers for inclusion. The expected number of differing vertices is $S|\lambda-\lambda'|$. Thus $B_n$ has Lipschitz constant at most $M_n/S=o(1)$. Both maps in (9) carry $[1/2,3]$ into itself for large $n$ with Lipschitz constants $o(1)$. This proves existence and uniqueness. The displacement follows since $\tau=o(w_n)$.
+
+Revealing vertex indicators successively gives
+\[
+ \operatorname{Var}Q\le 2^n p(1-p)(M_n/3^n)^2=o(\sigma^2).
+\]
+Indeed the martingale of conditional expectations has orthogonal increments. The conditional expectations for the two possible values of a revealed bit differ by at most $M_n/S^2$. Its conditional variance contribution is at most $p(1-p)(M_n/S^2)^2$. Dividing the sum by $\sigma^2$ gives at most $\lambda(M_n/S)^2=o(1)$. By Chebyshev and $\Pr(Q\ne q)=o(1)$, $q=1-B_n(\lambda)+o_{\mathbb P}(\sigma)$, where $o_{\mathbb P}(\sigma)$ means a random error divided by $\sigma$ tends to zero in probability.
+
+\clearpage\head{3. Theorem B. Gaussian limits under independent inclusion}
+
+For fixed $x\in\mathbb R$, use $\lambda=c_{L,n}+x\sigma$. For $L=1$ let the event be strict log-concavity and for $L=2$ let it be that all zeros are simple and negative. Then in the independent model
+\[
+ \Pr(\mbox{event})\longrightarrow\Phi(x/\sqrt L),                \tag{10}
+\]
+where $\Phi$ is the standard normal distribution function.
+
+\textbf{Uniformity at the moving parameter.} Since $c_{L,n}\to L$, this sequence $\lambda=\lambda_n$ eventually belongs to $[1/2,3]$. By Lemma A.1 we may use the coefficient and root tests on $E_{n,\lambda_n}$, losing $o(1)$ in any event probability. All estimates below are under the original Bernoulli law. For quantities defined only on the good event we may assign arbitrary values elsewhere. We keep the realized $v=V/S$ because (1) alone is too coarse on the scale $\sigma$. With $B=B_n(\lambda)$, the lemma and Section 2 give
+\[
+ a=v-N/S=v+o(\sigma),\qquad
+ b=1-q+O(n/S)=B+o_{\mathbb P}(\sigma).
+\]
+Here $n/S=o(\sigma)$. No independence of $q$ and $V$ is required.
+
+\textbf{The random comparison.} We have $\operatorname{Var}(v)=\lambda(1-p)\sigma^2$. Since $p\to0$ and $2^n p\to\infty$, the binomial central limit theorem gives $(v-\lambda)/\sigma\Rightarrow\mathcal N(0,L)$. The fixed-point identity and the $o(1)$ Lipschitz bound give $f_{L,n}(\lambda)=c_{L,n}+o(\sigma)$ for fixed $x$. Consequently
+\[
+ T_n=\frac{v-f_{L,n}(\lambda)}{\sigma}
+     \ \Rightarrow\ \mathcal N(x,L).
+\]
+
+\textbf{Strict log-concavity.} For $L=1$, $v+\sqrt B\to2$ in probability and $T_n$ is bounded in probability. Thus
+\[
+ (a^2-b)/\sigma=(v+\sqrt B)T_n+o_{\mathbb P}(1)=2T_n+o_{\mathbb P}(1).
+\]
+The coefficient test in Lemma A.1 reduces the event to positivity of this comparison.
+
+\textbf{Real roots.} For $L=2$, uniformly for $|u|\le3$, with the same error after differentiating once or twice,
+\[
+ F(u)=H(-u/S)=1-vu+B u^2-\tau u^3+o_{\mathbb P}(\sigma).
+\]
+Indeed at dilation three the sum in (2) on the uniform grid is $2/3$ times a $\operatorname{Bin}(n,1/2)$ variable. The missing fraction is at most $e^{-2(0.5-0.33)^2n}$ by Hoeffding. Multiplication by $4^n/S^3=\tau$ gives $o(\sigma)$. In $h_3=L(3)-NL(2)+\binom N2 V-\binom N3$, the lower terms contribute $O(n^3/S)=o(\sigma)$ after division by $S^3$. Lemma A.1 bounds the remaining tail by $O((5/9)^n)=o(\sigma)$.
+
+Put $u_0=B^{-1/2}\to1$. Since $1+B u_0^2=2$ and $\tau u_0^3=u_0\tau/B$, substitution gives
+\[
+ \frac{F(u_0)}{\sigma}=-u_0T_n+o_{\mathbb P}(1),\qquad
+ F'(u_0)=-2\tau/B-\sigma T_n+o_{\mathbb P}(\sigma).
+\]
+The term $\tau/B$ in (9) is essential since $\tau/\sigma\to\infty$. But $\tau^2/\sigma\to0$, so $F'(u_0)^2=o_{\mathbb P}(\sigma)$. Using $F''(u_0)\to2$ in probability gives
+\[
+ \frac{F'(u_0)^2-F(u_0)F''(u_0)}{\sigma}=2T_n+o_{\mathbb P}(1).
+\]
+For any fixed $\delta>0$, outside an event of probability $o(1)$, $T_n>\delta$ gives $F(u_0)<0$, while $T_n<-\delta$ violates the Laguerre inequality. Lemma A.1 applies since $0<u_0\le3$ eventually.
+
+For either $L$, the probability that the event differs from $\{T_n>0\}$ is bounded by $\Pr(|T_n|\le\delta)+o(1)$. Taking the upper limit and then letting $\delta$ decrease to zero gives zero by continuity of the normal law. For $Z\sim\mathcal N(x,L)$ the limit is $\Pr(Z>0)=\Phi(x/\sqrt L)$, proving (10).
+
+The normal law uses fluctuations in the sample size. The statement does not extend by this proof to a sample of fixed size. The center in (9) is implicit. The coarser location in Section 1 alone is insufficient to center (10).
+\newpart{C}{Eulerian sign bounds}{eulerian}{Eulerian sign bounds and perturbations}
+
+The \hyperlink{random-hulls}{random-hull theorem} uses both sign bounds. Theorem C is a separate result on independent relative errors of the monomial coefficients.
+
+Let $n\ge3$, $d=n-1$, $N=n+1$, and write $A_n(t)=\sum_{i=0}^d e_i t^i$ for the ordinary descent polynomial of permutations of $[n]$. Thus
+\[
+ A_n(t)=(1-t)^{n+1}\sum_{m\ge1}m^n t^{m-1},
+ \qquad A_n(t)=t^d A_n(1/t).
+\]
+Set $x_j=\pi\cot(\pi j/N)$ and $z_j=e^{-x_j}$ for $1\le j\le n$.
+
+\textbf{Sign lemma.} The $z_j$ strictly increase and
+\[
+ (-1)^{j-1}\frac{A_n(-z_j)}{A_n(z_j)}
+ \ \ge\ \frac14(2/\pi)^N.                                      \tag{C.1}
+\]
+For $x_j\ne0$ the same left side is at least
+\[
+ \frac14\exp\!\left(-\frac{\pi^2 N}{2x_j^2}\right).              \tag{C.2}
+\]
+Consequently every real polynomial $\sum_{i=0}^d h_i t^i$ with
+$\max_i |h_i/e_i-1|<\frac14(2/\pi)^N$ has one simple root in each
+$(-z_{j+1},-z_j)$. Indeed the perturbation at $-z_j$ is smaller in absolute value than $|A_n(-z_j)|$. There are $d$ disjoint intervals.
+
+\head{Proof}
+
+Write $f(x)=A_n(-e^{-x})/A_n(e^{-x})$. Reciprocity gives $f(-x)=(-1)^d f(x)$. Since $d=N-2$ and $x_{N-j}=-x_j$, the signed ratios $(-1)^{j-1}f(x_j)$ and $(-1)^{N-j-1}f(x_{N-j})$ are equal. It suffices to take $1\le j\le N/2$. Write $\theta=\pi j/N$ and $x=x_j$.
+
+\textbf{Near the ends.} Suppose $9j^2\le n$. The bounds
+$1/\theta-\theta/2\le\cot\theta\le1/\theta$ follow from the elementary sine and cosine inequalities here. As $\pi^2j^2/(2N)<1$,
+\[
+ n/j\le x\le (n+1)/j .
+\]
+Put $a_m=m^n e^{-mx}$ for $m\ge1$ and $a_0=0$. The successive ratios decrease, and
+\[
+ a_{j+1}/a_j\le e^{-n/(2j(j+1))}\le e^{-9/4},
+ \qquad a_{j-1}/a_j\le e^{-n/(2j^2)+1/j}\le e^{-7/2}.
+\]
+For the first use $u-\log(1+u)\ge u^2/(2(1+u))$ at $u=1/j$. For the second use $\log(1-u)\le-u-u^2/2$ for $j>1$. Moving right from $j$, consecutive ratios are bounded by $r=e^{-9/4}$. Moving left the bound is $s=e^{-7/2}$ and at $j=1$ the left tail is empty. Thus
+\[
+ \frac{\sum_{m\ne j}a_m}{a_j}\le \frac{r}{1-r}+\frac{s}{1-s}<\frac14 .
+\]
+Hence the alternating sum starting with positive $a_1$ has sign $(-1)^{j-1}$ and absolute value at least $3/5$ of the unsigned sum. The extra ratio $((1+e^{-x})/(1-e^{-x}))^N$ in the Eulerian formula is at least one. This proves both bounds here.
+
+\textbf{Near the center.} In the remaining integer range $9j^2>n$, so $N\le9j^2$. Apply \href{https://arxiv.org/pdf/1305.3512#page=12}{Janson, Theorem 5.1, equations (5.2) and (5.4)} with $\rho=1$ at $-x$ and $-x+i\pi$. For $x>0$ this gives
+\[
+ \begin{aligned}
+ A_n(e^{-x}) &= e^x(1-e^{-x})^N n!\sum_{k\in\mathbb Z}(x+2k\pi i)^{-N},\\
+ A_n(-e^{-x}) &=-e^x(1+e^{-x})^N n!\sum_{k\in\mathbb Z}(x+(2k+1)\pi i)^{-N}.
+ \end{aligned}                                                    \tag{C.3}
+\]
+At $x=0$ take the limit of the full expressions. For the central cotangent grid and the odd-pole estimate below, see \href{https://doi.org/10.5281/zenodo.24169702}{Bhattacharjee, Lemma 8.8 and (8.9)} and \href{https://research.luminaryoddities.org/LO-2026-0678/v/2}{Schubr, Lemma 6}. We need a bound relative to $A_n(e^{-x})$, so we estimate the even-pole sum as well.
+
+Since $\arg(x+i\pi)=\theta$, the nearest odd poles contribute
+\[
+ (x+i\pi)^{-N}+(x-i\pi)^{-N}=2\cos(N\theta)(x^2+\pi^2)^{-N/2}.
+\]
+At a grid point $\cos(N\theta)=(-1)^j$. The prefactor in the second line of (C.3) has a minus sign. Pair the other poles by conjugation and divide their absolute bound by $2(x^2+\pi^2)^{-N/2}$. The resulting relative error is bounded by
+\[
+ \sum_{k\ge1}\left(1+\frac{4k(k+1)\pi^2}{x^2+\pi^2}\right)^{-N/2}
+ \le \frac{x^2+\pi^2}{2N\pi^2}=\frac{1}{2N\sin^2\theta}<\frac12.     \tag{C.4}
+\]
+Indeed $(1+u)^{N/2}\ge Nu/2$ bounds the $k$th summand by $(x^2+\pi^2)/(2N\pi^2 k(k+1))$, and $\sum_{k\ge1}1/(k(k+1))=1$. For the strict bound, on $2j\le v\le9j^2$ the minimum of $v\sin^2(\pi j/v)$ is at an endpoint. Its derivative has the sign of $\tan y-2y$ for $y=\pi j/v$ in the open interval. Since $\tan y/y$ increases in $y$, the derivative can change only from positive to negative as $v$ increases. The two endpoint values are $2j$ and $9j^2\sin^2(\pi/(9j))\ge9\sin^2(\pi/9)>1$. Here $\sin t/t$ decreases on $(0,\pi/2]$. The last strict inequality follows from $3\sin(\pi/9)-4\sin^3(\pi/9)=\sqrt3/2$ and $1-4/27<\sqrt3/2$.
+
+For the even poles take $x>0$ and separate $k=0$. The same power bound yields
+\[
+ \left|x^N\sum_{k\in\mathbb Z}(x+2k\pi i)^{-N}-1\right|
+ \le 2\sum_{k\ge1}\left(1+\frac{4\pi^2 k^2}{x^2}\right)^{-N/2}
+ \le\frac{x^2}{6N},
+\]
+using $\sum_{k\ge1} k^{-2}=\pi^2/6$. From (C.4), $x^2+\pi^2<N\pi^2$, so $1+x^2/(6N)<3$. The odd sum retains its sign and at least half the magnitude of the pair. Dividing the two expressions in (C.3) gives the sign claimed and a magnitude ratio of at least
+\[
+ \frac13\left(\frac{x\coth(x/2)}{\sqrt{x^2+\pi^2}}\right)^N.
+\]
+Omitting $\coth(x/2)\ge1$ and using $\log(1+u)\le u$ gives (C.2) in this range. For (C.1), coefficient comparison in the series for $\sinh^2 t=(\cosh(2t)-1)/2$ gives
+$\sinh^2t/t^2\le1+\sinh^2t/3$, since $4/((2k+2)(2k+1))\le1/3$ for $k\ge1$. Therefore $t^2\coth^2t\ge1+2t^2/3$. Take $t=x/2$ to get
+$x^2\coth^2(x/2)\ge4+2x^2/3\ge(4/\pi^2)(x^2+\pi^2)$.
+At zero the base in the magnitude ratio tends to $2/\pi$ and the nearest pair still has the same sign. This proves the lemma.
+
+\clearpage\head{Theorem C. A sharp relative perturbation radius}
+
+Let $r_n$ be the infimum of $\max_i|h_i/e_i-1|$ over real coefficient vectors whose polynomial fails to have $d$ simple negative roots. Then
+\[
+ r_n=\big(2+O(1/n)\big)(2/\pi)^{n+1}.
+\]
+
+\textbf{Lower bound.} For grid points with $|x_j|\le1$, the odd-pole remainder in (C.4) is $O(1/N)$ times the leading pair. The even-pole sum after multiplication by $x_j^N$ differs from one by $O(1/N)$. So (C.3) gives a magnitude ratio at least $(2-O(1/N))(2/\pi)^N$. For $|x_j|\ge1$ in the pole argument the squared base is at least
+$(4+2x_j^2/3)/(\pi^2+x_j^2)$, an increasing function of $x_j^2$ bounded away from $4/\pi^2$ on this range. At the ends the bound $3/5$ applies. The sign argument therefore gives the claimed lower bound uniformly.
+
+\textbf{Upper bound.} Take three consecutive grid points closest to zero in the $x$ variable, resolving a tie arbitrarily. They lie in $|x|=O(1/N)$ by the cotangent formula. The function $f$ defined above alternates in sign at these points, so it has an interior extremum $x_*$ of nonzero value between the outer two. By reflection it suffices to estimate $|f(x)|$ for $0\le x=O(1/N)$. Off the grid the nearest pair may cancel. Its magnitude is at most $2(x^2+\pi^2)^{-N/2}$. The summation argument in (C.4) bounds the remaining odd poles by $O(1/N)$ times this upper bound independently of cancellation. The even sum after scaling is $1+O(N^{-3})$ by the bound $x^2/(6N)$. Since
+\[
+ \frac{x\coth(x/2)}{\sqrt{x^2+\pi^2}}=\frac2\pi(1+O(N^{-2})),
+\]
+(C.3) gives $|f(x_*)|\le (2+O(1/N))(2/\pi)^N$, including at zero by continuity. Define $P(t)=A_n(t)-f(x_*)A_n(-t)$. Then
+\[
+ P(-e^{-x})=A_n(e^{-x})\big(f(x)-f(x_*)\big).
+\]
+The right side and its derivative vanish at $x_*$, and $d(-e^{-x})/dx\ne0$. Thus $P$ has a multiple root at $-e^{-x_*}$. Every coefficient changes relatively by exactly $|f(x_*)|$. This proves the upper bound.
+
+These perturbations need not be Ehrhart numerators. The random-hull proof uses the sign margins directly.
+
+\textbf{Related results.} See \href{https://arxiv.org/abs/2611.22110}{Torres, Sections 5 to 8} for a related division into central and outer estimates for zigzag Eulerian polynomials. For stationary ratios and extreme members of interval families, see \href{https://www.mathnet.ru/eng/at5928}{Polyak and Tsypkin, Section 5} and \href{https://doi.org/10.1541/ieejeiss1987.119.10_1268}{Mori and Kokame}.
+
+\textbf{Comparison with Shankar.} \href{https://sites.google.com/view/umeshshankar/publications/preprints}{Shankar, Theorem 4.2} proves a real-rootedness criterion for type A perturbations of the form
+\[
+ G(t)=A_n(t)+\sum_{r=1}^{n-1} a_r(1-t)^{n-r}A_r(t),\qquad \sum_{r=1}^{n-1}|a_r|\le1 .
+\]
+The norm here constrains the weights of lower-order polynomials. Our $r_n$ uses relative errors of individual monomial coefficients. One can also check directly why Shankar's sufficient condition does not imply the random-hull conclusion above the second transition.
+
+Indeed, $G(1)=n!$, so any scalar multiple of $H$ of this form must be $n!H/H(1)$. The coefficient of $t$ in $(1-t)^{n-r}A_r(t)$ is $2^r-n-1$, whose magnitude is at most $2^{n-1}-n-1$ for $n\ge6$. Therefore
+\[
+ [t]G\ge (2^n-n-1)-(2^{n-1}-n-1)=2^{n-1}.
+\]
+But Part A, equation (6) at $z=1$, gives $H(1)/n!=1+O(0.62^n)$ on the coverage event. For every fixed $\lambda>0$ we have $h_1=O(3^{n/2})$ with probability tending to one. Thus the normalized linear coefficient is $o(2^{n-1})$ even when $\lambda>2$.
+\setlength{\parskip}{3.5pt plus 1pt minus 1pt}\newpart{D}{Finite example}{finite}{A finite example of both transitions}
+
+Use the fixed-size model of \hyperlink{random-hulls}{the main note} with $n=100{,}000$, $S=3^{n/2}$ and sample size $V=\lfloor\lambda S\rfloor$. The bounds in \texttt{verification/check\_finite.py} verify the numerical steps below using integers and fractions. For each row separately the stated conclusions hold with probability at least $1-2^{-1000}$.
+
+\par\medskip\begingroup\centering\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lll@{}}\toprule
+\textbf{$\lambda$} & \textbf{Strict log-concavity} & \textbf{Nonreal zeros}\\\midrule
+$3/4$ & Fails at index one & 2\\
+$1$ & Yes & 2\\
+$3/2$ & Yes & 2\\
+$2$ & Yes & 0\\
+$3$ & Yes & 0\\
+\bottomrule\end{tabular}\par\endgroup\medskip
+
+The program checks sufficient bounds directly, without constructing a hull or simulating samples.
+
+\textbf{Geometry.} Use $k=22{,}000$ in the face-center argument. The prefactor in its failure bound is at most $2^{2n+1+(k+1)^2}$, and $V2^{k-1-n}\ge2n+1+(k+1)^2+1000$. Thus the probability of missing any required center is below $2^{-1000}$. All remaining arguments are deterministic on this event.
+
+\textbf{Coefficient ratios.} The Hoeffding bound in Section 2 is less than $e^{-2500}<2^{-3001}$. Thus (5) holds with $2^{-3001}$ on the right. Since $n2^{-3001}<2/(n+1)$ the Newton comparisons hold at every interior index from two on.
+
+\textbf{Grid signs.} Use the split at $|x|=32$ instead of $\log n$. For $0\le x\le32$ put $J=n/32$. The small terms in the proof of (6) contribute at most $500(1500/(J+1))^n<2^{-n}$ since $e<3$. The rest contribute at most $0.61^n$. The sum is less than $0.62^n<\tfrac14(7/11)^{n+1}$, which suffices by $\pi<22/7$. At $|x|\ge32$ the relative sign margin exceeds $1/(4\cdot3^{500})$ since $\pi^2(n+1)/(2\cdot32^2)<500$. For positive $x$ on the grid from index three on, the extra linear term costs at most $2^n e^{(n+1)/3}/e_2<2^{-3000}$, using $e^{(n+1)/3}<(7/5)^n$. The reversed side needs no linear correction. The total error is below the required margin, giving $n-3$ sign changes.
+
+\textbf{First comparison and two remaining roots.} Put $a=(V-n-1)/S$, $b=h_2/3^n$ and $\epsilon=2^{-10000}$. At dimension $l=20{,}000$ fewer than half of all $l$-faces can meet the sample, since $V<2^{n-l-1}$. Hence the ternary deficit exceeds $\binom nl2^{n-l-1}/3^n>2^{-7000}$. It is less than $2^{-3001}$ by the Hoeffding bound. The additional correction $((n+1)V-\binom{n+1}2)/3^n$ to $1-b$ is positive and below $2^{-3001}$. Thus
+\[
+ 1-2^{-3000}<b<1-2^{-7000},\qquad 0<\lambda-a<\epsilon .
+\]
+For $|u|\le3$, the term of degree $i\ge3$ in $H(-u/S)$ and each of its first two derivatives are bounded by $i^2 3^i((i+1)/3^{i/2})^n$. The successive ratios are below $1/2$ and twice the first bound is below $\epsilon$. The checker compares $a^2$ with the two endpoints for $b$. In the table, for $\lambda\ge2$ it checks $F(1)<0$ using the upper endpoint. For the rows with $\lambda<2$ it uses $u=a/(2b)$, where $|F'(u)|\le\epsilon$, $F(u)\ge1-a^2/(4b)-\epsilon$ and $F''(u)\ge2b-\epsilon$. The lower endpoint for $b$ suffices to show $F'(u)^2<F(u)F''(u)$.
+
+The inequalities $8/3<e<68/25$ use the exponential series through order seven and a geometric bound on the tail.
+
+\textbf{Two approaches from below.} The program also checks $\lambda=L-2^{-r}$ for $L=1,2$. At $r=2000$ the displacement exceeds $2^{-3000}$, giving $a^2<b$ at $L=1$ and a Laguerre violation at $L=2$. At $r=8000$ the displacement is below $2^{-7000}$, giving $a^2>b$ at $L=1$ and $F(1)<0$ at $L=2$. All four comparisons use the same bounds and have the same individual probability guarantee.
+
+From the repository root run \texttt{python3 -I -B verification/check\_finite.py}.
+\clearpage
+\renewcommand{\partnamehere}{Sources}
+\pdfbookmark[0]{References and disclosure}{sources}
+{\fontsize{17}{20}\selectfont\bfseries\color{ink}References and disclosure\par}
+\smallskip
+{\small\raggedright
+\setlength{\parskip}{5pt}
+\textbf{M. Beck and R. Sanyal.}
+\href{https://matthbeck.github.io/papers/crt.pdf#page=184}{Combinatorial Reciprocity Theorems}.
+Online text, Corollary 5.4.5.
+
+\textbf{D. Bhattacharjee.}
+\href{https://doi.org/10.5281/zenodo.24169702}{Parity Families of Lattice Paths and Real-Rooted Signed Eulerian Polynomials}.
+Zenodo, 12 November 2026. Section 8 of the paper in the archive, especially Lemma 8.8 and (8.9).
+
+\textbf{T. M. Cover.}
+\href{https://isl.stanford.edu/~cover/papers/paper2.pdf}{Geometrical and Statistical Properties of Systems of Linear Inequalities with Applications in Pattern Recognition}.
+IEEE Transactions on Electronic Computers EC-14 (1965), 326--334.
+
+\textbf{M. E. Dyer, Z. F\"uredi and C. McDiarmid.}
+\href{https://doi.org/10.1002/rsa.3240030107}{Volumes Spanned by Random Points in the Hypercube}.
+Random Structures and Algorithms 3 (1992), 91--106.
+
+\textbf{Z. F\"uredi.}
+\href{https://www.renyi.hu/~furedi/PUBS3/furedi_054_random_in_d_cube.pdf#page=2}{Random Polytopes in the $d$-Dimensional Cube}.
+Discrete and Computational Geometry 1 (1986), 315--319. Theorem 1.2.
+
+\textbf{R. Gillmann.}
+\href{https://d-nb.info/983177910/34#page=54}{0/1-Polytopes. Typical and Extremal Properties}.
+Dissertation, Technische Universit\"at Berlin, 2007. Section 3.1.2.
+
+\textbf{H. Guo and I. Tomon.}
+\href{https://arxiv.org/abs/2604.09520}{Random 0/1-polytopes expand rapidly}.
+arXiv:2604.09520.
+
+\textbf{S. Janson.}
+\href{https://arxiv.org/pdf/1305.3512#page=12}{Euler--Frobenius numbers and rounding}.
+arXiv:1305.3512, Theorem 5.1 and equations (5.2), (5.4).
+
+\textbf{V. Kaibel and A. Remshagen.}
+\href{https://arxiv.org/abs/math/0306246}{On the graph-density of random 0/1-polytopes}.
+arXiv:math/0306246.
+
+\textbf{T. Mori and H. Kokame.}
+\href{https://doi.org/10.1541/ieejeiss1987.119.10_1268}{Kharitonov-Like Theorems on Extreme-Mode Invariance for Interval Polynomials}.
+IEEJ Transactions on Electronics, Information and Systems 119 (1999), 1268--1273.
+
+\textbf{B. T. Polyak and Ya. Z. Tsypkin.}
+\href{https://www.mathnet.ru/eng/at5928}{Frequency domain criteria for robust stability and aperiodicity of linear systems}.
+Automation and Remote Control 51 (1990), 1192--1201. Section 5.
+
+\textbf{S. Schubr.}
+\href{https://doi.org/10.5281/zenodo.25508481}{Real zeros of the two parity classes of Eulerian polynomials}.
+Second edition, 21 December 2026. Lemmas 3--6.
+
+\textbf{U. Shankar.}
+\href{https://sites.google.com/view/umeshshankar/publications/preprints}{Real rootedness of type A, B Eulerian perturbations}.
+Preprint dated 4 November 2026, Theorem 4.2.
+
+\textbf{R. P. Stanley.}
+\href{https://doi.org/10.1006/eujc.1993.1028}{A monotonicity property of $h$-vectors and $h^*$-vectors}.
+European Journal of Combinatorics 14 (1993), 251--258. Theorem 3.3.
+
+\textbf{E. Torres.}
+\href{https://arxiv.org/abs/2611.22110}{Real-Rootedness and Log-Concavity of Zigzag Eulerian Polynomials}.
+arXiv:2611.22110, Sections 5--8.
+\par}
+\medskip
+{\color{link}\hrule height .6pt}
+\smallskip
+\textbf{Status and AI assistance.} This preprint is offered for independent review. ChatGPT and Codex helped develop the arguments, search the literature, write and run the verification programs, and draft and revise the text. An AI-generated review from Muse informed revisions. The computations check finite cases and estimates. The asymptotic arguments require mathematical review. No claim of priority is made.
+\end{document}

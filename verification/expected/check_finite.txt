@@ -1,0 +1,12 @@
+Center condition failure bound < 2^-1000 for each tested sample size
+Both grid margins and all Newton comparisons from index 2 passed
+Empty-face lower bound, rounding and cubic error bounds passed
+lambda=3/4  strict LC=False  nonreal roots=2
+lambda=1  strict LC=True  nonreal roots=2
+lambda=3/2  strict LC=True  nonreal roots=2
+lambda=2  strict LC=True  nonreal roots=0
+lambda=3  strict LC=True  nonreal roots=0
+lambda=1-2^-2000  strict LC=False  nonreal roots=2
+lambda=1-2^-8000  strict LC=True  nonreal roots=2
+lambda=2-2^-2000  strict LC=True  nonreal roots=2
+lambda=2-2^-8000  strict LC=True  nonreal roots=0
